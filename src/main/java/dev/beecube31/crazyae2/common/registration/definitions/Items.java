@@ -1,0 +1,79 @@
+package dev.beecube31.crazyae2.common.registration.definitions;
+
+import dev.beecube31.crazyae2.CrazyAE;
+import dev.beecube31.crazyae2.Tags;
+import dev.beecube31.crazyae2.common.items.cells.storage.DenseFluidCell;
+import dev.beecube31.crazyae2.common.items.cells.storage.DenseItemCell;
+import dev.beecube31.crazyae2.common.items.materials.StorageComponentItem;
+import net.minecraft.item.Item;
+import net.minecraftforge.fml.RegistryObject;
+
+public final class Items {
+    private static final int ITEM_TYPES = 63;
+    private static final int FLUID_TYPES = 15;
+
+    // Storage components. Master registers components up to 128GB; only the
+    // first eight tiers are used by the dense cells below.
+    public static final RegistryObject<Item> CELL_PART_256K = component("cell_part_256k", 256L * 1024);
+    public static final RegistryObject<Item> CELL_PART_1MB = component("cell_part_1mb", 1024L * 1024);
+    public static final RegistryObject<Item> CELL_PART_4MB = component("cell_part_4mb", 4096L * 1024);
+    public static final RegistryObject<Item> CELL_PART_16MB = component("cell_part_16mb", 16384L * 1024);
+    public static final RegistryObject<Item> CELL_PART_64MB = component("cell_part_64mb", 65536L * 1024);
+    public static final RegistryObject<Item> CELL_PART_256MB = component("cell_part_256mb", 262144L * 1024);
+    public static final RegistryObject<Item> CELL_PART_1GB = component("cell_part_1gb", 1048576L * 1024);
+    public static final RegistryObject<Item> CELL_PART_2GB = component("cell_part_2gb", 2097152L * 1024);
+    public static final RegistryObject<Item> CELL_PART_8GB = component("cell_part_8gb", 8388608L * 1024);
+    public static final RegistryObject<Item> CELL_PART_32GB = component("cell_part_32gb", 33554432L * 1024);
+    public static final RegistryObject<Item> CELL_PART_128GB = component("cell_part_128gb", 134217728L * 1024);
+
+    public static final RegistryObject<Item> CELL_PART_FLUID_256K = component("cell_part_fluid_256k", 256L * 1024);
+    public static final RegistryObject<Item> CELL_PART_FLUID_1MB = component("cell_part_fluid_1mb", 1024L * 1024);
+    public static final RegistryObject<Item> CELL_PART_FLUID_4MB = component("cell_part_fluid_4mb", 4096L * 1024);
+    public static final RegistryObject<Item> CELL_PART_FLUID_16MB = component("cell_part_fluid_16mb", 16384L * 1024);
+    public static final RegistryObject<Item> CELL_PART_FLUID_64MB = component("cell_part_fluid_64mb", 65536L * 1024);
+    public static final RegistryObject<Item> CELL_PART_FLUID_256MB = component("cell_part_fluid_256mb", 262144L * 1024);
+    public static final RegistryObject<Item> CELL_PART_FLUID_1GB = component("cell_part_fluid_1gb", 1048576L * 1024);
+    public static final RegistryObject<Item> CELL_PART_FLUID_2GB = component("cell_part_fluid_2gb", 2097152L * 1024);
+
+    public static final RegistryObject<Item> STORAGE_CELL_256K = itemCell("storage_cell_256k", 256 * 1024, 4);
+    public static final RegistryObject<Item> STORAGE_CELL_1MB = itemCell("storage_cell_1mb", 1024 * 1024, 6);
+    public static final RegistryObject<Item> STORAGE_CELL_4MB = itemCell("storage_cell_4mb", 4096 * 1024, 8);
+    public static final RegistryObject<Item> STORAGE_CELL_16MB = itemCell("storage_cell_16mb", 16384 * 1024, 12);
+    public static final RegistryObject<Item> STORAGE_CELL_64MB = itemCell("storage_cell_64mb", 65536 * 1024, 24);
+    public static final RegistryObject<Item> STORAGE_CELL_256MB = itemCell("storage_cell_256mb", 262144 * 1024, 40);
+    public static final RegistryObject<Item> STORAGE_CELL_1GB = itemCell("storage_cell_1gb", 1048576 * 1024, 52);
+    public static final RegistryObject<Item> STORAGE_CELL_2GB = itemCell("storage_cell_2gb", Integer.MAX_VALUE, 64);
+
+    public static final RegistryObject<Item> FLUID_STORAGE_CELL_256K = fluidCell("fluid_storage_cell_256k", 256 * 1024, 4);
+    public static final RegistryObject<Item> FLUID_STORAGE_CELL_1MB = fluidCell("fluid_storage_cell_1mb", 1024 * 1024, 6);
+    public static final RegistryObject<Item> FLUID_STORAGE_CELL_4MB = fluidCell("fluid_storage_cell_4mb", 4096 * 1024, 8);
+    public static final RegistryObject<Item> FLUID_STORAGE_CELL_16MB = fluidCell("fluid_storage_cell_16mb", 16384 * 1024, 12);
+    public static final RegistryObject<Item> FLUID_STORAGE_CELL_64MB = fluidCell("fluid_storage_cell_64mb", 65536 * 1024, 24);
+    public static final RegistryObject<Item> FLUID_STORAGE_CELL_256MB = fluidCell("fluid_storage_cell_256mb", 262144 * 1024, 40);
+    public static final RegistryObject<Item> FLUID_STORAGE_CELL_1GB = fluidCell("fluid_storage_cell_1gb", 1048576 * 1024, 52);
+    public static final RegistryObject<Item> FLUID_STORAGE_CELL_2GB = fluidCell("fluid_storage_cell_2gb", Integer.MAX_VALUE, 64);
+
+    private Items() {
+    }
+
+    /** Forces static initialization of this class. */
+    public static void init() {
+    }
+
+    private static RegistryObject<Item> component(String name, long bytes) {
+        return CrazyAE.ITEMS.register(name,
+                () -> new StorageComponentItem(new Item.Properties().tab(CrazyAE.CREATIVE_TAB), bytes));
+    }
+
+    private static RegistryObject<Item> itemCell(String name, int bytes, double idleDrain) {
+        return CrazyAE.ITEMS.register(name,
+                () -> new DenseItemCell(new Item.Properties().tab(CrazyAE.CREATIVE_TAB),
+                        bytes, 1, ITEM_TYPES, idleDrain));
+    }
+
+    private static RegistryObject<Item> fluidCell(String name, int bytes, double idleDrain) {
+        return CrazyAE.ITEMS.register(name,
+                () -> new DenseFluidCell(new Item.Properties().tab(CrazyAE.CREATIVE_TAB),
+                        bytes, 1, FLUID_TYPES, idleDrain));
+    }
+}
