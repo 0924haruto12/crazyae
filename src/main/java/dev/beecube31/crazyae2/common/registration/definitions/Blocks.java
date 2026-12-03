@@ -8,6 +8,9 @@ import dev.beecube31.crazyae2.common.blocks.solars.BlockPanelAdvanced;
 import dev.beecube31.crazyae2.common.blocks.solars.BlockPanelBasic;
 import dev.beecube31.crazyae2.common.blocks.solars.BlockPanelImproved;
 import dev.beecube31.crazyae2.common.blocks.solars.BlockPanelPerfect;
+import dev.beecube31.crazyae2.common.blocks.solars.BlockPanelQuantum;
+import dev.beecube31.crazyae2.common.blocks.trashcans.BlockTrashcan;
+import dev.beecube31.crazyae2.common.enums.TrashcanType;
 import dev.beecube31.crazyae2.core.config.CrazyAEConfig;
 import net.minecraft.block.Block;
 import net.minecraft.item.BlockItem;
@@ -25,6 +28,15 @@ public final class Blocks {
             block("advanced_solar_panel", BlockPanelAdvanced::new);
     public static final RegistryObject<Block> PERFECT_SOLAR_PANEL =
             block("perfect_solar_panel", BlockPanelPerfect::new);
+    public static final RegistryObject<Block> QUANTUM_SOLAR_PANEL =
+            block("quantum_solar_panel", BlockPanelQuantum::new);
+
+    public static final RegistryObject<Block> TRASHCAN_ITEMS =
+            block("trashcan_items", () -> new BlockTrashcan(TrashcanType.ITEMS));
+    public static final RegistryObject<Block> TRASHCAN_FLUIDS =
+            block("trashcan_fluids", () -> new BlockTrashcan(TrashcanType.FLUIDS));
+    public static final RegistryObject<Block> TRASHCAN_ENERGY =
+            block("trashcan_energy", () -> new BlockTrashcan(TrashcanType.ENERGY));
 
     public static final RegistryObject<Block> IMPROVED_ENERGY_CELL =
             block("improved_energy_cell", () -> new BlockDenseEnergyCell(CrazyAEConfig.impEnergyCellCap));

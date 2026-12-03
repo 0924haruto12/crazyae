@@ -1,14 +1,21 @@
 package dev.beecube31.crazyae2;
 
 import dev.beecube31.crazyae2.common.registration.definitions.Blocks;
+import dev.beecube31.crazyae2.common.registration.definitions.Containers;
 import dev.beecube31.crazyae2.common.registration.definitions.Items;
 import dev.beecube31.crazyae2.common.registration.definitions.TileEntities;
+import appeng.api.config.Upgrades;
+import dev.beecube31.crazyae2.client.ClientSetup;
+import dev.beecube31.crazyae2.common.networking.CrazyNetworkHandler;
 import net.minecraft.block.Block;
+import net.minecraft.inventory.container.ContainerType;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntityType;
+import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -27,6 +34,8 @@ public class CrazyAE {
             DeferredRegister.create(ForgeRegistries.BLOCKS, Tags.MODID);
     public static final DeferredRegister<TileEntityType<?>> TILE_ENTITIES =
             DeferredRegister.create(ForgeRegistries.TILE_ENTITIES, Tags.MODID);
+    public static final DeferredRegister<ContainerType<?>> CONTAINERS =
+            DeferredRegister.create(ForgeRegistries.CONTAINERS, Tags.MODID);
 
     public static final ItemGroup CREATIVE_TAB = new ItemGroup(Tags.MODID) {
         @Override
@@ -39,18 +48,45 @@ public class CrazyAE {
         Blocks.init();
         TileEntities.init();
         Items.init();
+        Containers.init();
 
-        LOGGER.info("CrazyAE constructor: {} items, {} blocks, {} tile entities queued",
-                ITEMS.getEntries().size(), BLOCKS.getEntries().size(), TILE_ENTITIES.getEntries().size());
+        LOGGER.info("CrazyAE constructor: {} items, {} blocks, {} tile entities, {} containers queued",
+                ITEMS.getEntries().size(), BLOCKS.getEntries().size(), TILE_ENTITIES.getEntries().size(),
+                CONTAINERS.getEntries().size());
 
         final IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         ITEMS.register(bus);
         BLOCKS.register(bus);
         TILE_ENTITIES.register(bus);
+        CONTAINERS.register(bus);
+
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> ClientSetup::registerConfig);
+
         bus.addListener(this::commonSetup);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
-        LOGGER.info("CrazyAE 1.16.5 port loaded with {} registered items", ITEMS.getEntries().size());
+        event.enqueueWork(() -> {
+            CrazyNetworkHandler.register();
+            this.registerUpgradeSupport();
+            LOGGER.info("CrazyAE 1.16.5 port loaded with {} registered items", ITEMS.getEntries().size());
+        });
+    }
+
+    private void registerUpgradeSupport() {
+        Upgrades.SPEED.registerItem(Blocks.TRASHCAN_ITEMS.get(), 4);
+        Upgrades.SPEED.registerItem(Blocks.TRASHCAN_FLUIDS.get(), 4);
+        Upgrades.SPEED.registerItem(Blocks.TRASHCAN_ENERGY.get(), 4);
+
+        Upgrades.CAPACITY.registerItem(Blocks.TRASHCAN_ITEMS.get(), 4);
+        Upgrades.CAPACITY.registerItem(Blocks.TRASHCAN_FLUIDS.get(), 4);
+        Upgrades.CAPACITY.registerItem(Blocks.TRASHCAN_ENERGY.get(), 4);
+
+        Upgrades.REDSTONE.registerItem(Blocks.TRASHCAN_ITEMS.get(), 2);
+        Upgrades.REDSTONE.registerItem(Blocks.TRASHCAN_FLUIDS.get(), 2);
+        Upgrades.REDSTONE.registerItem(Blocks.TRASHCAN_ENERGY.get(), 2);
+
+        Upgrades.FUZZY.registerItem(Blocks.TRASHCAN_ITEMS.get(), 1);
+        Upgrades.FUZZY.registerItem(Blocks.TRASHCAN_FLUIDS.get(), 1);
     }
 }

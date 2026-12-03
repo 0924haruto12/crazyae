@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "crazyae:block/trashcans/fluid_trashcan"
+    }
+  }
+}

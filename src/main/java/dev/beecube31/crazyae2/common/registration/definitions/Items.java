@@ -1,10 +1,13 @@
 package dev.beecube31.crazyae2.common.registration.definitions;
 
 import dev.beecube31.crazyae2.CrazyAE;
-import dev.beecube31.crazyae2.Tags;
+import dev.beecube31.crazyae2.common.enums.CrazyUpgradeType;
 import dev.beecube31.crazyae2.common.items.cells.storage.DenseFluidCell;
 import dev.beecube31.crazyae2.common.items.cells.storage.DenseItemCell;
+import dev.beecube31.crazyae2.common.items.materials.CrazyMaterialItem;
 import dev.beecube31.crazyae2.common.items.materials.StorageComponentItem;
+import dev.beecube31.crazyae2.common.items.tools.ToolColorizer;
+import dev.beecube31.crazyae2.common.items.upgrades.CrazyAEUpgradeModule;
 import net.minecraft.item.Item;
 import net.minecraftforge.fml.RegistryObject;
 
@@ -53,6 +56,29 @@ public final class Items {
     public static final RegistryObject<Item> FLUID_STORAGE_CELL_1GB = fluidCell("fluid_storage_cell_1gb", 1048576 * 1024, 52);
     public static final RegistryObject<Item> FLUID_STORAGE_CELL_2GB = fluidCell("fluid_storage_cell_2gb", Integer.MAX_VALUE, 64);
 
+    // Materials
+    public static final RegistryObject<Item> FLUIXILIZED_CRYSTAL =
+            item("fluixilized_crystal", () -> new CrazyMaterialItem(new Item.Properties().tab(CrazyAE.CREATIVE_TAB)));
+    public static final RegistryObject<Item> QUANTUM_PROCESSOR =
+            item("quantum_processor", () -> new CrazyMaterialItem(new Item.Properties().tab(CrazyAE.CREATIVE_TAB)));
+
+    // Upgrade cards
+    public static final RegistryObject<Item> IMPROVED_SPEED_CARD =
+            item("improved_speed_card", () -> new CrazyAEUpgradeModule(
+                    new Item.Properties().tab(CrazyAE.CREATIVE_TAB), CrazyUpgradeType.IMPROVED_SPEED));
+    public static final RegistryObject<Item> ADVANCED_SPEED_CARD =
+            item("advanced_speed_card", () -> new CrazyAEUpgradeModule(
+                    new Item.Properties().tab(CrazyAE.CREATIVE_TAB), CrazyUpgradeType.ADVANCED_SPEED));
+    public static final RegistryObject<Item> STACKS_CARD =
+            item("stacks_card", () -> new CrazyAEUpgradeModule(
+                    new Item.Properties().tab(CrazyAE.CREATIVE_TAB), CrazyUpgradeType.STACKS));
+
+    // Tools
+    public static final RegistryObject<Item> COLORIZER =
+            item("colorizer", () -> new ToolColorizer(new Item.Properties()
+                    .stacksTo(1)
+                    .tab(CrazyAE.CREATIVE_TAB)));
+
     private Items() {
     }
 
@@ -63,6 +89,10 @@ public final class Items {
     private static RegistryObject<Item> component(String name, long bytes) {
         return CrazyAE.ITEMS.register(name,
                 () -> new StorageComponentItem(new Item.Properties().tab(CrazyAE.CREATIVE_TAB), bytes));
+    }
+
+    private static RegistryObject<Item> item(String name, java.util.function.Supplier<Item> supplier) {
+        return CrazyAE.ITEMS.register(name, supplier);
     }
 
     private static RegistryObject<Item> itemCell(String name, int bytes, double idleDrain) {

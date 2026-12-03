@@ -20,6 +20,13 @@ public final class CrazyAEConfig {
     public static double perfectSolarPanelGenPerTickNight = 16384;
     public static double perfectSolarPanelCapacity = 64000000;
 
+    public static double quantumSolarPanelGenPerTick = 524288;
+    public static double quantumSolarPanelGenPerTickNight = 262144;
+    public static double quantumSolarPanelCapacity = 256000000;
+
+    public static int trashcanBaseOperations = 32;
+    public static int trashcanEnergyBaseOperations = 2000;
+
     public static double impEnergyCellCap = 262144 * 64;
     public static double advEnergyCellCap = 262144 * 440;
     public static double perEnergyCellCap = 262144 * 3072;

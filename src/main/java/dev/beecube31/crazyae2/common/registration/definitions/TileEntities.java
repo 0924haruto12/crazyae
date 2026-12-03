@@ -10,6 +10,10 @@ import dev.beecube31.crazyae2.common.tile.solars.TileEnergyPanelAdvanced;
 import dev.beecube31.crazyae2.common.tile.solars.TileEnergyPanelBasic;
 import dev.beecube31.crazyae2.common.tile.solars.TileEnergyPanelImproved;
 import dev.beecube31.crazyae2.common.tile.solars.TileEnergyPanelPerfect;
+import dev.beecube31.crazyae2.common.tile.solars.TileEnergyPanelQuantum;
+import dev.beecube31.crazyae2.common.tile.trashcans.TileTrashcanEnergy;
+import dev.beecube31.crazyae2.common.tile.trashcans.TileTrashcanFluids;
+import dev.beecube31.crazyae2.common.tile.trashcans.TileTrashcanItems;
 import net.minecraft.tileentity.TileEntityType;
 import net.minecraftforge.fml.RegistryObject;
 
@@ -33,6 +37,26 @@ public final class TileEntities {
             CrazyAE.TILE_ENTITIES.register("perfect_solar_panel",
                     () -> TileEntityType.Builder.of(TileEnergyPanelPerfect::new,
                             Blocks.PERFECT_SOLAR_PANEL.get()).build(null));
+
+    public static final RegistryObject<TileEntityType<TileEnergyPanelQuantum>> QUANTUM_SOLAR_PANEL =
+            CrazyAE.TILE_ENTITIES.register("quantum_solar_panel",
+                    () -> TileEntityType.Builder.of(TileEnergyPanelQuantum::new,
+                            Blocks.QUANTUM_SOLAR_PANEL.get()).build(null));
+
+    public static final RegistryObject<TileEntityType<TileTrashcanItems>> TRASHCAN_ITEMS =
+            CrazyAE.TILE_ENTITIES.register("trashcan_items",
+                    () -> TileEntityType.Builder.of(TileTrashcanItems::new,
+                            Blocks.TRASHCAN_ITEMS.get()).build(null));
+
+    public static final RegistryObject<TileEntityType<TileTrashcanFluids>> TRASHCAN_FLUIDS =
+            CrazyAE.TILE_ENTITIES.register("trashcan_fluids",
+                    () -> TileEntityType.Builder.of(TileTrashcanFluids::new,
+                            Blocks.TRASHCAN_FLUIDS.get()).build(null));
+
+    public static final RegistryObject<TileEntityType<TileTrashcanEnergy>> TRASHCAN_ENERGY =
+            CrazyAE.TILE_ENTITIES.register("trashcan_energy",
+                    () -> TileEntityType.Builder.of(TileTrashcanEnergy::new,
+                            Blocks.TRASHCAN_ENERGY.get()).build(null));
 
     public static final RegistryObject<TileEntityType<TileImprovedEnergyCell>> IMPROVED_ENERGY_CELL =
             CrazyAE.TILE_ENTITIES.register("improved_energy_cell",
