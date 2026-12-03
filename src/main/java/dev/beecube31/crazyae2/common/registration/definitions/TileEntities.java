@@ -5,6 +5,7 @@ import dev.beecube31.crazyae2.common.tile.energycells.TileAdvancedEnergyCell;
 import dev.beecube31.crazyae2.common.tile.energycells.TileImprovedEnergyCell;
 import dev.beecube31.crazyae2.common.tile.energycells.TilePerfectEnergyCell;
 import dev.beecube31.crazyae2.common.tile.energycells.TileQuantumEnergyCell;
+import dev.beecube31.crazyae2.common.tile.grindstone.TileImprovedCrank;
 import dev.beecube31.crazyae2.common.tile.solars.TileEnergyPanelAdvanced;
 import dev.beecube31.crazyae2.common.tile.solars.TileEnergyPanelBasic;
 import dev.beecube31.crazyae2.common.tile.solars.TileEnergyPanelImproved;
@@ -52,6 +53,11 @@ public final class TileEntities {
             CrazyAE.TILE_ENTITIES.register("quantum_energy_cell",
                     () -> TileEntityType.Builder.of(TileQuantumEnergyCell::new,
                             Blocks.QUANTUM_ENERGY_CELL.get()).build(null));
+
+    public static final RegistryObject<TileEntityType<TileImprovedCrank>> IMPROVED_CRANK =
+            CrazyAE.TILE_ENTITIES.register("improved_crank",
+                    () -> TileEntityType.Builder.of(TileImprovedCrank::new,
+                            Blocks.IMPROVED_CRANK.get()).build(null));
 
     private TileEntities() {
     }
