@@ -34,5 +34,9 @@
   "item.crazyae.fluid_storage_cell_1gb": "1GB ME Fluid Storage Cell",
   "item.crazyae.cell_part_fluid_2gb": "2GB ME Fluid Storage Component",
   "item.crazyae.storage_cell_2gb": "2GB ME Storage Cell",
-  "item.crazyae.fluid_storage_cell_2gb": "2GB ME Fluid Storage Cell"
+  "item.crazyae.fluid_storage_cell_2gb": "2GB ME Fluid Storage Cell",
+  "block.crazyae.basic_solar_panel": "Basic Solar Panel",
+  "block.crazyae.improved_solar_panel": "Improved Solar Panel",
+  "block.crazyae.advanced_solar_panel": "Advanced Solar Panel",
+  "block.crazyae.perfect_solar_panel": "Perfect Solar Panel"
 }

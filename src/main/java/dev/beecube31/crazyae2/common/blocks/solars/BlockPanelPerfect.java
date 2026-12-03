@@ -1,0 +1,34 @@
+package dev.beecube31.crazyae2.common.blocks.solars;
+
+import appeng.block.AEBaseTileBlock;
+import dev.beecube31.crazyae2.common.tile.solars.TileEnergyPanelPerfect;
+import dev.beecube31.crazyae2.core.config.CrazyAEConfig;
+import net.minecraft.block.AbstractBlock;
+import net.minecraft.block.Block;
+import net.minecraft.block.material.Material;
+import net.minecraft.client.util.ITooltipFlag;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.StringTextComponent;
+import net.minecraft.world.IBlockReader;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+
+import javax.annotation.Nonnull;
+import java.util.List;
+
+public class BlockPanelPerfect extends AEBaseTileBlock<TileEnergyPanelPerfect> {
+    public BlockPanelPerfect() {
+        super(AbstractBlock.Properties.of(Material.METAL).strength(6F));
+        this.setTileEntity(TileEnergyPanelPerfect.class, TileEnergyPanelPerfect::new);
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    @Override
+    public void appendHoverText(@Nonnull ItemStack stack, IBlockReader world, @Nonnull List<ITextComponent> tooltip,
+                                @Nonnull ITooltipFlag flag) {
+        tooltip.add(new StringTextComponent("Day: " + CrazyAEConfig.perfectSolarPanelGenPerTick + " AE/t"));
+        tooltip.add(new StringTextComponent("Night: " + CrazyAEConfig.perfectSolarPanelGenPerTickNight + " AE/t"));
+        tooltip.add(new StringTextComponent("Capacity: " + CrazyAEConfig.perfectSolarPanelCapacity + " AE"));
+    }
+}
