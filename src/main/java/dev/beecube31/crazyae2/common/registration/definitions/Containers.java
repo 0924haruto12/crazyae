@@ -3,6 +3,7 @@ package dev.beecube31.crazyae2.common.registration.definitions;
 import dev.beecube31.crazyae2.CrazyAE;
 import dev.beecube31.crazyae2.common.containers.implementations.ContainerBigCrystalCharger;
 import dev.beecube31.crazyae2.common.containers.implementations.ContainerColorizer;
+import dev.beecube31.crazyae2.common.containers.implementations.ContainerCraftingUnitsCombiner;
 import dev.beecube31.crazyae2.common.containers.implementations.ContainerDriveImproved;
 import dev.beecube31.crazyae2.common.containers.implementations.ContainerIOBus;
 import dev.beecube31.crazyae2.common.containers.implementations.ContainerImprovedCondenser;
@@ -47,6 +48,9 @@ public final class Containers {
 
     public static final RegistryObject<ContainerType<ContainerIOBus>> IO_BUS =
             CrazyAE.CONTAINERS.register("io_bus", () -> ContainerIOBus.TYPE);
+
+    public static final RegistryObject<ContainerType<ContainerCraftingUnitsCombiner>> CRAFTING_UNITS_COMBINER =
+            CrazyAE.CONTAINERS.register("crafting_units_combiner", () -> ContainerCraftingUnitsCombiner.TYPE);
 
     private Containers() {
     }

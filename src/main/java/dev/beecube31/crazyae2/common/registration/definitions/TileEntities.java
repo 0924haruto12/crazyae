@@ -5,10 +5,13 @@ import dev.beecube31.crazyae2.common.tile.energycells.TileAdvancedEnergyCell;
 import dev.beecube31.crazyae2.common.tile.energycells.TileImprovedEnergyCell;
 import dev.beecube31.crazyae2.common.tile.energycells.TilePerfectEnergyCell;
 import dev.beecube31.crazyae2.common.tile.energycells.TileQuantumEnergyCell;
+import dev.beecube31.crazyae2.common.tile.crafting.TileCrazyCraftingAccelerator;
+import dev.beecube31.crazyae2.common.tile.crafting.TileCrazyCraftingStorage;
 import dev.beecube31.crazyae2.common.tile.crafting.TileImprovedMAC;
 import dev.beecube31.crazyae2.common.tile.grindstone.TileImprovedCrank;
 import dev.beecube31.crazyae2.common.tile.misc.TileImprovedCondenser;
 import dev.beecube31.crazyae2.common.tile.networking.TileBigCrystalCharger;
+import dev.beecube31.crazyae2.common.tile.networking.TileCraftingUnitsCombiner;
 import dev.beecube31.crazyae2.common.tile.networking.TileImprovedIOPort;
 import dev.beecube31.crazyae2.common.tile.networking.TilePatternsInterface;
 import dev.beecube31.crazyae2.common.tile.networking.TilePerfectInterface;
@@ -124,6 +127,47 @@ public final class TileEntities {
             CrazyAE.TILE_ENTITIES.register("patterns_interface",
                     () -> TileEntityType.Builder.of(TilePatternsInterface::new,
                             Blocks.PATTERNS_INTERFACE.get()).build(null));
+
+    // ------------------------------------------------------------------
+    // Milestone 4: crafting units. One tile type per category keeps the
+    // registration small; the concrete unit type is read from the block.
+    // ------------------------------------------------------------------
+
+    public static final RegistryObject<TileEntityType<TileCrazyCraftingStorage>> CRAZY_CRAFTING_STORAGE =
+            CrazyAE.TILE_ENTITIES.register("crazy_crafting_storage",
+                    () -> TileEntityType.Builder.of(TileCrazyCraftingStorage::new,
+                            Blocks.CRAFTING_STORAGE_1MB.get(),
+                            Blocks.CRAFTING_STORAGE_4MB.get(),
+                            Blocks.CRAFTING_STORAGE_16MB.get(),
+                            Blocks.CRAFTING_STORAGE_64MB.get(),
+                            Blocks.CRAFTING_STORAGE_256MB.get(),
+                            Blocks.CRAFTING_STORAGE_1GB.get(),
+                            Blocks.CRAFTING_STORAGE_2GB.get(),
+                            Blocks.CRAFTING_STORAGE_8GB.get(),
+                            Blocks.CRAFTING_STORAGE_32GB.get(),
+                            Blocks.CRAFTING_STORAGE_128GB.get(),
+                            Blocks.CRAFTING_STORAGE_CREATIVE.get()).build(null));
+
+    public static final RegistryObject<TileEntityType<TileCrazyCraftingAccelerator>> CRAZY_CRAFTING_ACCELERATOR =
+            CrazyAE.TILE_ENTITIES.register("crazy_crafting_accelerator",
+                    () -> TileEntityType.Builder.of(TileCrazyCraftingAccelerator::new,
+                            Blocks.CRAFTING_ACCELERATOR_4X.get(),
+                            Blocks.CRAFTING_ACCELERATOR_16X.get(),
+                            Blocks.CRAFTING_ACCELERATOR_64X.get(),
+                            Blocks.CRAFTING_ACCELERATOR_256X.get(),
+                            Blocks.CRAFTING_ACCELERATOR_1024X.get(),
+                            Blocks.CRAFTING_ACCELERATOR_4096X.get(),
+                            Blocks.CRAFTING_ACCELERATOR_16384X.get(),
+                            Blocks.CRAFTING_ACCELERATOR_65536X.get(),
+                            Blocks.CRAFTING_ACCELERATOR_262144X.get(),
+                            Blocks.CRAFTING_ACCELERATOR_1048576X.get(),
+                            Blocks.CRAFTING_ACCELERATOR_4194304X.get(),
+                            Blocks.CRAFTING_ACCELERATOR_CREATIVE.get()).build(null));
+
+    public static final RegistryObject<TileEntityType<TileCraftingUnitsCombiner>> CRAFTING_UNITS_COMBINER =
+            CrazyAE.TILE_ENTITIES.register("crafting_units_combiner",
+                    () -> TileEntityType.Builder.of(TileCraftingUnitsCombiner::new,
+                            Blocks.CRAFTING_UNITS_COMBINER.get()).build(null));
 
     private TileEntities() {
     }

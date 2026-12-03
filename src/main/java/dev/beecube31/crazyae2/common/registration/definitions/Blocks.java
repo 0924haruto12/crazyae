@@ -2,6 +2,9 @@ package dev.beecube31.crazyae2.common.registration.definitions;
 
 import dev.beecube31.crazyae2.CrazyAE;
 import dev.beecube31.crazyae2.common.blocks.BlockFluixilized;
+import dev.beecube31.crazyae2.common.blocks.crafting.BlockCrazyCraftingAccelerator;
+import dev.beecube31.crazyae2.common.blocks.crafting.BlockCrazyCraftingStorage;
+import dev.beecube31.crazyae2.common.blocks.crafting.BlockCraftingUnitsCombiner;
 import dev.beecube31.crazyae2.common.blocks.crafting.BlockImprovedMAC;
 import dev.beecube31.crazyae2.common.blocks.energycells.BlockDenseEnergyCell;
 import dev.beecube31.crazyae2.common.blocks.grindstone.BlockImprovedCrank;
@@ -18,6 +21,7 @@ import dev.beecube31.crazyae2.common.blocks.solars.BlockPanelQuantum;
 import dev.beecube31.crazyae2.common.blocks.storage.BlockImprovedDrive;
 import dev.beecube31.crazyae2.common.blocks.trashcans.BlockTrashcan;
 import dev.beecube31.crazyae2.common.enums.TrashcanType;
+import dev.beecube31.crazyae2.common.enums.crafting.CrazyAECraftingUnitType;
 import dev.beecube31.crazyae2.core.config.CrazyAEConfig;
 import net.minecraft.block.Block;
 import net.minecraft.item.BlockItem;
@@ -74,6 +78,74 @@ public final class Blocks {
             block("perfect_interface", BlockPerfectInterface::new);
     public static final RegistryObject<Block> PATTERNS_INTERFACE =
             block("patterns_interface", BlockPatternsInterface::new);
+
+    // ------------------------------------------------------------------
+    // Milestone 4: crafting units
+    // ------------------------------------------------------------------
+
+    public static final RegistryObject<Block> CRAFTING_STORAGE_1MB =
+            block("1mb_crafting_storage", () -> new BlockCrazyCraftingStorage(CrazyAECraftingUnitType.STORAGE_1MB));
+    public static final RegistryObject<Block> CRAFTING_STORAGE_4MB =
+            block("4mb_crafting_storage", () -> new BlockCrazyCraftingStorage(CrazyAECraftingUnitType.STORAGE_4MB));
+    public static final RegistryObject<Block> CRAFTING_STORAGE_16MB =
+            block("16mb_crafting_storage", () -> new BlockCrazyCraftingStorage(CrazyAECraftingUnitType.STORAGE_16MB));
+    public static final RegistryObject<Block> CRAFTING_STORAGE_64MB =
+            block("64mb_crafting_storage", () -> new BlockCrazyCraftingStorage(CrazyAECraftingUnitType.STORAGE_64MB));
+    public static final RegistryObject<Block> CRAFTING_STORAGE_256MB =
+            block("256mb_crafting_storage", () -> new BlockCrazyCraftingStorage(CrazyAECraftingUnitType.STORAGE_256MB));
+    public static final RegistryObject<Block> CRAFTING_STORAGE_1GB =
+            block("1gb_crafting_storage", () -> new BlockCrazyCraftingStorage(CrazyAECraftingUnitType.STORAGE_1GB));
+    public static final RegistryObject<Block> CRAFTING_STORAGE_2GB =
+            block("2gb_crafting_storage", () -> new BlockCrazyCraftingStorage(CrazyAECraftingUnitType.STORAGE_2GB));
+    public static final RegistryObject<Block> CRAFTING_STORAGE_8GB =
+            block("8gb_crafting_storage", () -> new BlockCrazyCraftingStorage(CrazyAECraftingUnitType.STORAGE_8GB));
+    public static final RegistryObject<Block> CRAFTING_STORAGE_32GB =
+            block("32gb_crafting_storage", () -> new BlockCrazyCraftingStorage(CrazyAECraftingUnitType.STORAGE_32GB));
+    public static final RegistryObject<Block> CRAFTING_STORAGE_128GB =
+            block("128gb_crafting_storage", () -> new BlockCrazyCraftingStorage(CrazyAECraftingUnitType.STORAGE_128GB));
+    public static final RegistryObject<Block> CRAFTING_STORAGE_CREATIVE =
+            block("creative_crafting_storage",
+                    () -> new BlockCrazyCraftingStorage(CrazyAECraftingUnitType.STORAGE_CREATIVE));
+
+    public static final RegistryObject<Block> CRAFTING_ACCELERATOR_4X =
+            block("4x_crafting_accelerator",
+                    () -> new BlockCrazyCraftingAccelerator(CrazyAECraftingUnitType.ACCELERATOR_4X));
+    public static final RegistryObject<Block> CRAFTING_ACCELERATOR_16X =
+            block("16x_crafting_accelerator",
+                    () -> new BlockCrazyCraftingAccelerator(CrazyAECraftingUnitType.ACCELERATOR_16X));
+    public static final RegistryObject<Block> CRAFTING_ACCELERATOR_64X =
+            block("64x_crafting_accelerator",
+                    () -> new BlockCrazyCraftingAccelerator(CrazyAECraftingUnitType.ACCELERATOR_64X));
+    public static final RegistryObject<Block> CRAFTING_ACCELERATOR_256X =
+            block("256x_crafting_accelerator",
+                    () -> new BlockCrazyCraftingAccelerator(CrazyAECraftingUnitType.ACCELERATOR_256X));
+    public static final RegistryObject<Block> CRAFTING_ACCELERATOR_1024X =
+            block("1024x_crafting_accelerator",
+                    () -> new BlockCrazyCraftingAccelerator(CrazyAECraftingUnitType.ACCELERATOR_1024X));
+    public static final RegistryObject<Block> CRAFTING_ACCELERATOR_4096X =
+            block("4096x_crafting_accelerator",
+                    () -> new BlockCrazyCraftingAccelerator(CrazyAECraftingUnitType.ACCELERATOR_4096X));
+    public static final RegistryObject<Block> CRAFTING_ACCELERATOR_16384X =
+            block("16384x_crafting_accelerator",
+                    () -> new BlockCrazyCraftingAccelerator(CrazyAECraftingUnitType.ACCELERATOR_16384X));
+    public static final RegistryObject<Block> CRAFTING_ACCELERATOR_65536X =
+            block("65536x_crafting_accelerator",
+                    () -> new BlockCrazyCraftingAccelerator(CrazyAECraftingUnitType.ACCELERATOR_65536X));
+    public static final RegistryObject<Block> CRAFTING_ACCELERATOR_262144X =
+            block("262144x_crafting_accelerator",
+                    () -> new BlockCrazyCraftingAccelerator(CrazyAECraftingUnitType.ACCELERATOR_262144X));
+    public static final RegistryObject<Block> CRAFTING_ACCELERATOR_1048576X =
+            block("1048576x_crafting_accelerator",
+                    () -> new BlockCrazyCraftingAccelerator(CrazyAECraftingUnitType.ACCELERATOR_1048576X));
+    public static final RegistryObject<Block> CRAFTING_ACCELERATOR_4194304X =
+            block("4194304x_crafting_accelerator",
+                    () -> new BlockCrazyCraftingAccelerator(CrazyAECraftingUnitType.ACCELERATOR_4194304X));
+    public static final RegistryObject<Block> CRAFTING_ACCELERATOR_CREATIVE =
+            block("creative_crafting_accelerator",
+                    () -> new BlockCrazyCraftingAccelerator(CrazyAECraftingUnitType.ACCELERATOR_CREATIVE));
+
+    public static final RegistryObject<Block> CRAFTING_UNITS_COMBINER =
+            block("crafting_units_combiner", BlockCraftingUnitsCombiner::new);
 
     private Blocks() {
     }

@@ -1,0 +1,32 @@
+{
+  "$schema": "schema.json",
+  "includes": [
+    "common/common.json",
+    "crazyae_player_inventory_alt.json"
+  ],
+  "background": {
+    "texture": "crazyae:textures/guis/crafting_units_combiner.png",
+    "srcRect": [0, 0, 176, 197]
+  },
+  "slots": {
+    "MACHINE_INPUT": {
+      "left": 62,
+      "top": 12
+    },
+    "STORAGE": {
+      "left": 62,
+      "top": 68
+    }
+  },
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "block.crazyae.crafting_units_combiner"
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    }
+  }
+}

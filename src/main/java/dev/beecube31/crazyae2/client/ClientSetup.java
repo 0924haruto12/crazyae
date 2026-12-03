@@ -6,6 +6,7 @@ import appeng.parts.automation.ExportBusPart;
 import dev.beecube31.crazyae2.Tags;
 import dev.beecube31.crazyae2.common.registration.definitions.Blocks;
 import dev.beecube31.crazyae2.client.gui.implementations.GuiColorizer;
+import dev.beecube31.crazyae2.client.gui.implementations.GuiCraftingUnitsCombiner;
 import dev.beecube31.crazyae2.client.gui.implementations.GuiIOBus;
 import dev.beecube31.crazyae2.client.gui.implementations.GuiImprovedCondenser;
 import dev.beecube31.crazyae2.client.gui.implementations.GuiImprovedCrystalCharger;
@@ -17,6 +18,7 @@ import dev.beecube31.crazyae2.client.gui.implementations.GuiPerfectInterface;
 import dev.beecube31.crazyae2.client.gui.implementations.GuiTrashcan;
 import dev.beecube31.crazyae2.common.containers.implementations.ContainerBigCrystalCharger;
 import dev.beecube31.crazyae2.common.containers.implementations.ContainerColorizer;
+import dev.beecube31.crazyae2.common.containers.implementations.ContainerCraftingUnitsCombiner;
 import dev.beecube31.crazyae2.common.containers.implementations.ContainerDriveImproved;
 import dev.beecube31.crazyae2.common.containers.implementations.ContainerIOBus;
 import dev.beecube31.crazyae2.common.containers.implementations.ContainerImprovedCondenser;
@@ -101,6 +103,11 @@ public final class ClientSetup {
                             container.getHost() instanceof ExportBusPart
                                     ? loadStyle("/screens/crazyae_improved_export_bus.json")
                                     : loadStyle("/screens/crazyae_improved_import_bus.json")));
+
+            ScreenManager.<ContainerCraftingUnitsCombiner, GuiCraftingUnitsCombiner>register(
+                    Containers.CRAFTING_UNITS_COMBINER.get(),
+                    (container, playerInventory, title) -> new GuiCraftingUnitsCombiner(container, playerInventory,
+                            title, loadStyle("/screens/crazyae_crafting_units_combiner.json")));
         });
     }
 

@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.beecube31.crazyae2.mixins",
+  "refmap": "crazyae.refmap.json",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": [
+    "crafting.MixinCraftingCPUCalculator",
+    "crafting.MixinCraftingCPUCluster",
+    "crafting.MixinCraftingGridCache"
+  ],
+  "client": [],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
