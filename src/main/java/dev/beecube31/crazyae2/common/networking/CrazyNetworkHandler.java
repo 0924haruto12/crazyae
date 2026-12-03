@@ -2,6 +2,7 @@ package dev.beecube31.crazyae2.common.networking;
 
 import dev.beecube31.crazyae2.Tags;
 import dev.beecube31.crazyae2.common.networking.packets.PacketConfigButton;
+import dev.beecube31.crazyae2.common.networking.packets.PacketQuantumCpuFastPlace;
 import dev.beecube31.crazyae2.common.networking.packets.PacketSwitchGuis;
 import net.minecraft.network.PacketBuffer;
 import net.minecraft.util.ResourceLocation;
@@ -41,6 +42,8 @@ public final class CrazyNetworkHandler {
                 PacketSwitchGuis::handle);
         registerMessage(PacketConfigButton.class, PacketConfigButton::encode, PacketConfigButton::new,
                 PacketConfigButton::handle);
+        registerMessage(PacketQuantumCpuFastPlace.class, PacketQuantumCpuFastPlace::encode,
+                PacketQuantumCpuFastPlace::new, PacketQuantumCpuFastPlace::handle);
     }
 
     public static <T> void registerMessage(Class<T> packetClass,

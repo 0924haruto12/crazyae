@@ -8,6 +8,7 @@ import dev.beecube31.crazyae2.common.tile.energycells.TileQuantumEnergyCell;
 import dev.beecube31.crazyae2.common.tile.crafting.TileCrazyCraftingAccelerator;
 import dev.beecube31.crazyae2.common.tile.crafting.TileCrazyCraftingStorage;
 import dev.beecube31.crazyae2.common.tile.crafting.TileImprovedMAC;
+import dev.beecube31.crazyae2.common.tile.crafting.TileQuantumCPU;
 import dev.beecube31.crazyae2.common.tile.grindstone.TileImprovedCrank;
 import dev.beecube31.crazyae2.common.tile.misc.TileImprovedCondenser;
 import dev.beecube31.crazyae2.common.tile.networking.TileBigCrystalCharger;
@@ -168,6 +169,11 @@ public final class TileEntities {
             CrazyAE.TILE_ENTITIES.register("crafting_units_combiner",
                     () -> TileEntityType.Builder.of(TileCraftingUnitsCombiner::new,
                             Blocks.CRAFTING_UNITS_COMBINER.get()).build(null));
+
+    public static final RegistryObject<TileEntityType<TileQuantumCPU>> QUANTUM_CPU =
+            CrazyAE.TILE_ENTITIES.register("quantum_cpu",
+                    () -> TileEntityType.Builder.of(TileQuantumCPU::new,
+                            Blocks.QUANTUM_CPU.get()).build(null));
 
     private TileEntities() {
     }

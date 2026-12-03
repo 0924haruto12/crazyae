@@ -4,6 +4,9 @@ import dev.beecube31.crazyae2.CrazyAE;
 import dev.beecube31.crazyae2.common.enums.CrazyUpgradeType;
 import dev.beecube31.crazyae2.common.items.cells.storage.DenseFluidCell;
 import dev.beecube31.crazyae2.common.items.cells.storage.DenseItemCell;
+import dev.beecube31.crazyae2.common.items.cells.storage.CrazyFluidCell;
+import dev.beecube31.crazyae2.common.items.cells.storage.CrazyItemCell;
+import dev.beecube31.crazyae2.common.items.cells.portable.CrazyPortableCellItem;
 import dev.beecube31.crazyae2.common.items.materials.CrazyMaterialItem;
 import dev.beecube31.crazyae2.common.items.materials.StorageComponentItem;
 import dev.beecube31.crazyae2.common.items.tools.ToolColorizer;
@@ -44,6 +47,9 @@ public final class Items {
     public static final RegistryObject<Item> CELL_PART_FLUID_256MB = component("cell_part_fluid_256mb", 262144L * 1024);
     public static final RegistryObject<Item> CELL_PART_FLUID_1GB = component("cell_part_fluid_1gb", 1048576L * 1024);
     public static final RegistryObject<Item> CELL_PART_FLUID_2GB = component("cell_part_fluid_2gb", 2097152L * 1024);
+    public static final RegistryObject<Item> CELL_PART_FLUID_8GB = component("cell_part_fluid_8gb", 8388608L * 1024);
+    public static final RegistryObject<Item> CELL_PART_FLUID_32GB = component("cell_part_fluid_32gb", 33554432L * 1024);
+    public static final RegistryObject<Item> CELL_PART_FLUID_128GB = component("cell_part_fluid_128gb", 134217728L * 1024);
 
     public static final RegistryObject<Item> STORAGE_CELL_256K = itemCell("storage_cell_256k", 256 * 1024, 4);
     public static final RegistryObject<Item> STORAGE_CELL_1MB = itemCell("storage_cell_1mb", 1024 * 1024, 6);
@@ -54,6 +60,13 @@ public final class Items {
     public static final RegistryObject<Item> STORAGE_CELL_1GB = itemCell("storage_cell_1gb", 1048576 * 1024, 52);
     public static final RegistryObject<Item> STORAGE_CELL_2GB = itemCell("storage_cell_2gb", Integer.MAX_VALUE, 64);
 
+    // Long (64-bit) item cells. These do not implement IStorageCell, so AE2's
+    // BasicCellHandler leaves them alone and CrazyCellHandler owns them.
+    public static final RegistryObject<Item> STORAGE_CELL_8GB = longItemCell("storage_cell_8gb", 8589934592L, 48);
+    public static final RegistryObject<Item> STORAGE_CELL_32GB = longItemCell("storage_cell_32gb", 34359738368L, 64);
+    public static final RegistryObject<Item> STORAGE_CELL_128GB =
+            longItemCell("storage_cell_128gb", 137438953472L, 96);
+
     public static final RegistryObject<Item> FLUID_STORAGE_CELL_256K = fluidCell("fluid_storage_cell_256k", 256 * 1024, 4);
     public static final RegistryObject<Item> FLUID_STORAGE_CELL_1MB = fluidCell("fluid_storage_cell_1mb", 1024 * 1024, 6);
     public static final RegistryObject<Item> FLUID_STORAGE_CELL_4MB = fluidCell("fluid_storage_cell_4mb", 4096 * 1024, 8);
@@ -62,6 +75,26 @@ public final class Items {
     public static final RegistryObject<Item> FLUID_STORAGE_CELL_256MB = fluidCell("fluid_storage_cell_256mb", 262144 * 1024, 40);
     public static final RegistryObject<Item> FLUID_STORAGE_CELL_1GB = fluidCell("fluid_storage_cell_1gb", 1048576 * 1024, 52);
     public static final RegistryObject<Item> FLUID_STORAGE_CELL_2GB = fluidCell("fluid_storage_cell_2gb", Integer.MAX_VALUE, 64);
+
+    public static final RegistryObject<Item> FLUID_STORAGE_CELL_8GB =
+            longFluidCell("fluid_storage_cell_8gb", 8589934592L, 48);
+    public static final RegistryObject<Item> FLUID_STORAGE_CELL_32GB =
+            longFluidCell("fluid_storage_cell_32gb", 34359738368L, 64);
+    public static final RegistryObject<Item> FLUID_STORAGE_CELL_128GB =
+            longFluidCell("fluid_storage_cell_128gb", 137438953472L, 96);
+
+    // Portable cells. 1MB..2GB were previously missing entirely in 1.16.5;
+    // all ten tiers now share the long inventory.
+    public static final RegistryObject<Item> PORTABLE_CELL_1MB = portableCell("portable_cell_1mb", 1L << 20);
+    public static final RegistryObject<Item> PORTABLE_CELL_4MB = portableCell("portable_cell_4mb", 4L << 20);
+    public static final RegistryObject<Item> PORTABLE_CELL_16MB = portableCell("portable_cell_16mb", 16L << 20);
+    public static final RegistryObject<Item> PORTABLE_CELL_64MB = portableCell("portable_cell_64mb", 64L << 20);
+    public static final RegistryObject<Item> PORTABLE_CELL_256MB = portableCell("portable_cell_256mb", 256L << 20);
+    public static final RegistryObject<Item> PORTABLE_CELL_1GB = portableCell("portable_cell_1gb", 1L << 30);
+    public static final RegistryObject<Item> PORTABLE_CELL_2GB = portableCell("portable_cell_2gb", 2L << 30);
+    public static final RegistryObject<Item> PORTABLE_CELL_8GB = portableCell("portable_cell_8gb", 8L << 30);
+    public static final RegistryObject<Item> PORTABLE_CELL_32GB = portableCell("portable_cell_32gb", 32L << 30);
+    public static final RegistryObject<Item> PORTABLE_CELL_128GB = portableCell("portable_cell_128gb", 128L << 30);
 
     // Materials
     public static final RegistryObject<Item> FLUIXILIZED_CRYSTAL =
@@ -132,5 +165,23 @@ public final class Items {
         return CrazyAE.ITEMS.register(name,
                 () -> new DenseFluidCell(new Item.Properties().tab(CrazyAE.CREATIVE_TAB),
                         bytes, 1, FLUID_TYPES, idleDrain));
+    }
+
+    private static RegistryObject<Item> longItemCell(String name, long bytes, double idleDrain) {
+        return CrazyAE.ITEMS.register(name,
+                () -> new CrazyItemCell(new Item.Properties().tab(CrazyAE.CREATIVE_TAB),
+                        bytes, 1L, ITEM_TYPES, idleDrain));
+    }
+
+    private static RegistryObject<Item> longFluidCell(String name, long bytes, double idleDrain) {
+        return CrazyAE.ITEMS.register(name,
+                () -> new CrazyFluidCell(new Item.Properties().tab(CrazyAE.CREATIVE_TAB),
+                        bytes, 1L, FLUID_TYPES, idleDrain));
+    }
+
+    private static RegistryObject<Item> portableCell(String name, long totalBytes) {
+        return CrazyAE.ITEMS.register(name,
+                () -> new CrazyPortableCellItem(totalBytes, ITEM_TYPES,
+                        new Item.Properties().tab(CrazyAE.CREATIVE_TAB)));
     }
 }

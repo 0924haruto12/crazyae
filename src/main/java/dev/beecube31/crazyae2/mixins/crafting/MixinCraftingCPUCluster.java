@@ -1,13 +1,16 @@
 package dev.beecube31.crazyae2.mixins.crafting;
 
 import appeng.api.networking.crafting.CraftingItemList;
+import appeng.api.networking.energy.IEnergyGrid;
 import appeng.api.storage.channels.IItemStorageChannel;
 import appeng.api.storage.data.IAEItemStack;
 import appeng.api.storage.data.IItemList;
 import appeng.core.Api;
+import appeng.me.cache.CraftingGridCache;
 import appeng.me.cluster.implementations.CraftingCPUCluster;
 import appeng.me.helpers.MachineSource;
 import appeng.tile.crafting.CraftingTileEntity;
+import dev.beecube31.crazyae2.common.crafting.QuantumBatchExecutor;
 import dev.beecube31.crazyae2.common.interfaces.crafting.ILongStorageProvider;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -97,6 +100,21 @@ public abstract class MixinCraftingCPUCluster {
         }
 
         ci.cancel();
+    }
+
+    @Inject(method = "executeCrafting(Lappeng/api/networking/energy/IEnergyGrid;Lappeng/me/cache/CraftingGridCache;)V",
+            at = @At("HEAD"), cancellable = true)
+    private void crazyae$executeQuantumBatch(IEnergyGrid energyGrid, CraftingGridCache craftingGrid, CallbackInfo ci) {
+        final CraftingCPUCluster cluster = (CraftingCPUCluster) (Object) this;
+        final int used = QuantumBatchExecutor.execute(cluster, energyGrid, craftingGrid);
+
+        if (used > 0 || QuantumBatchExecutor.isBudgetExhausted(cluster)) {
+            // The batch already consumed the inputs and produced the outputs.
+            // Skipping the vanilla single-craft loop is what makes the quantum
+            // CPU fast; the budget check also stops the outer crafting loop so
+            // a CPU with millions of co-processors cannot run unbounded.
+            ci.cancel();
+        }
     }
 
     @Inject(method = "prepareElapsedTime()V", at = @At("HEAD"), cancellable = true)

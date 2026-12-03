@@ -7,7 +7,9 @@
   "mixins": [
     "crafting.MixinCraftingCPUCalculator",
     "crafting.MixinCraftingCPUCluster",
-    "crafting.MixinCraftingGridCache"
+    "crafting.MixinCraftingGridCache",
+    "crafting.AccessorCraftingCPUCluster",
+    "crafting.AccessorTaskProgress"
   ],
   "client": [],
   "server": [],

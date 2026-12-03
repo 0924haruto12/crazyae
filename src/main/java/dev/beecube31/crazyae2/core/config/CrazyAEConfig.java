@@ -40,4 +40,9 @@ public final class CrazyAEConfig {
     public static int improvedMolecularAssemblerCraftsPerTick3 = 64;
     public static int improvedMolecularAssemblerCraftsPerTick4 = 96;
     public static int improvedMolecularAssemblerCraftsPerTick5 = 128;
+
+    // Quantum CPU batch execution. Bounded by default so a crafting CPU with
+    // millions of co-processors cannot freeze the server tick.
+    public static int maxQuantumOpsPerTick = 65536;
+    public static int maxQuantumBatchPerProvider = 4096;
 }

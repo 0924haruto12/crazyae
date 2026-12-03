@@ -33,7 +33,7 @@ public class ContainerCraftingUnitsCombiner extends CrazyAEBaseContainer {
     @GuiSync(1)
     public int threads;
 
-    public ContainerCraftingUnitsCombiner(ContainerType<ContainerCraftingUnitsCombiner> type, int id,
+    public ContainerCraftingUnitsCombiner(ContainerType<?> type, int id,
                                           PlayerInventory playerInventory, TileCraftingUnitsCombiner host) {
         super(type, id, playerInventory, host);
         this.host = host;

@@ -61,11 +61,15 @@ public class TileCraftingUnitsCombiner extends CraftingStorageTileEntity
     private boolean recalculate = false;
 
     public TileCraftingUnitsCombiner() {
-        this(SLOTS, 1024.0);
+        this(TileEntities.CRAFTING_UNITS_COMBINER.get(), SLOTS, 1024.0);
     }
 
     protected TileCraftingUnitsCombiner(int unitSlots, double idlePower) {
-        super(TileEntities.CRAFTING_UNITS_COMBINER.get());
+        this(TileEntities.CRAFTING_UNITS_COMBINER.get(), unitSlots, idlePower);
+    }
+
+    protected TileCraftingUnitsCombiner(TileEntityType<?> type, int unitSlots, double idlePower) {
+        super(type);
         this.unitSlots = unitSlots;
         this.accelerators = new AppEngInternalInventory(this, unitSlots, 64, new UnitFilter(true));
         this.storage = new AppEngInternalInventory(this, unitSlots, 64, new UnitFilter(false));

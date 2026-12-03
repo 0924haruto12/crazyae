@@ -15,6 +15,8 @@ import dev.beecube31.crazyae2.client.gui.implementations.GuiImprovedIOPort;
 import dev.beecube31.crazyae2.client.gui.implementations.GuiImprovedMAC;
 import dev.beecube31.crazyae2.client.gui.implementations.GuiPatternsInterface;
 import dev.beecube31.crazyae2.client.gui.implementations.GuiPerfectInterface;
+import dev.beecube31.crazyae2.client.gui.implementations.GuiQuantumCPU;
+import dev.beecube31.crazyae2.client.gui.implementations.GuiQuantumCPUCraftingBlocks;
 import dev.beecube31.crazyae2.client.gui.implementations.GuiTrashcan;
 import dev.beecube31.crazyae2.common.containers.implementations.ContainerBigCrystalCharger;
 import dev.beecube31.crazyae2.common.containers.implementations.ContainerColorizer;
@@ -26,6 +28,8 @@ import dev.beecube31.crazyae2.common.containers.implementations.ContainerImprove
 import dev.beecube31.crazyae2.common.containers.implementations.ContainerImprovedMAC;
 import dev.beecube31.crazyae2.common.containers.implementations.ContainerPatternsInterface;
 import dev.beecube31.crazyae2.common.containers.implementations.ContainerPerfectInterface;
+import dev.beecube31.crazyae2.common.containers.implementations.ContainerQuantumCPU;
+import dev.beecube31.crazyae2.common.containers.implementations.ContainerQuantumCPUCraftingBlocks;
 import dev.beecube31.crazyae2.common.containers.implementations.ContainerTrashcan;
 import dev.beecube31.crazyae2.common.registration.definitions.Containers;
 import dev.beecube31.crazyae2.core.config.CrazyAEClientConfig;
@@ -108,6 +112,15 @@ public final class ClientSetup {
                     Containers.CRAFTING_UNITS_COMBINER.get(),
                     (container, playerInventory, title) -> new GuiCraftingUnitsCombiner(container, playerInventory,
                             title, loadStyle("/screens/crazyae_crafting_units_combiner.json")));
+
+            ScreenManager.<ContainerQuantumCPU, GuiQuantumCPU>register(Containers.QUANTUM_CPU.get(),
+                    (container, playerInventory, title) -> new GuiQuantumCPU(container, playerInventory, title,
+                            loadStyle("/screens/crazyae_quantum_cpu.json")));
+
+            ScreenManager.<ContainerQuantumCPUCraftingBlocks, GuiQuantumCPUCraftingBlocks>register(
+                    Containers.QUANTUM_CPU_CRAFTING_BLOCKS.get(),
+                    (container, playerInventory, title) -> new GuiQuantumCPUCraftingBlocks(container,
+                            playerInventory, title, loadStyle("/screens/crazyae_quantum_cpu_crafting_blocks.json")));
         });
     }
 

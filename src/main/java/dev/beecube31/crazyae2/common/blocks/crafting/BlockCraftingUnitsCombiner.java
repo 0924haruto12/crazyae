@@ -64,9 +64,17 @@ public class BlockCraftingUnitsCombiner extends CraftingStorageBlock {
         }
 
         if (!world.isClientSide()) {
-            CrazyContainerOpener.openTile(Containers.CRAFTING_UNITS_COMBINER.get(), player, tile);
+            CrazyContainerOpener.openTile(this.getContainerType(), player, tile);
         }
 
         return ActionResultType.sidedSuccess(world.isClientSide());
+    }
+
+    /**
+     * The container opened when this block is right-clicked. Subclasses (for
+     * example the quantum CPU) override this to expose their own GUI.
+     */
+    protected net.minecraft.inventory.container.ContainerType<?> getContainerType() {
+        return Containers.CRAFTING_UNITS_COMBINER.get();
     }
 }

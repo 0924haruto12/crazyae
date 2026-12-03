@@ -17,6 +17,14 @@ public class StorageComponentItem extends AEBaseItem implements IStorageComponen
         return (int) Math.min(Integer.MAX_VALUE, this.bytes);
     }
 
+    /**
+     * Exact 64-bit size. AE2's {@code IStorageComponent} only exposes an
+     * {@code int}, so this is the value used by CrazyAE's long cells.
+     */
+    public long getBytesLong(ItemStack is) {
+        return this.bytes;
+    }
+
     @Override
     public boolean isStorageComponent(ItemStack is) {
         return true;

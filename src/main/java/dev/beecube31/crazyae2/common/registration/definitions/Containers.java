@@ -11,6 +11,8 @@ import dev.beecube31.crazyae2.common.containers.implementations.ContainerImprove
 import dev.beecube31.crazyae2.common.containers.implementations.ContainerImprovedMAC;
 import dev.beecube31.crazyae2.common.containers.implementations.ContainerPatternsInterface;
 import dev.beecube31.crazyae2.common.containers.implementations.ContainerPerfectInterface;
+import dev.beecube31.crazyae2.common.containers.implementations.ContainerQuantumCPU;
+import dev.beecube31.crazyae2.common.containers.implementations.ContainerQuantumCPUCraftingBlocks;
 import dev.beecube31.crazyae2.common.containers.implementations.ContainerTrashcan;
 import net.minecraft.inventory.container.ContainerType;
 import net.minecraftforge.fml.RegistryObject;
@@ -51,6 +53,13 @@ public final class Containers {
 
     public static final RegistryObject<ContainerType<ContainerCraftingUnitsCombiner>> CRAFTING_UNITS_COMBINER =
             CrazyAE.CONTAINERS.register("crafting_units_combiner", () -> ContainerCraftingUnitsCombiner.TYPE);
+
+    public static final RegistryObject<ContainerType<ContainerQuantumCPU>> QUANTUM_CPU =
+            CrazyAE.CONTAINERS.register("quantum_cpu", () -> ContainerQuantumCPU.TYPE);
+
+    public static final RegistryObject<ContainerType<ContainerQuantumCPUCraftingBlocks>> QUANTUM_CPU_CRAFTING_BLOCKS =
+            CrazyAE.CONTAINERS.register("quantum_cpu_crafting_blocks",
+                    () -> ContainerQuantumCPUCraftingBlocks.TYPE);
 
     private Containers() {
     }

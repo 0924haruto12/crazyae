@@ -10,6 +10,7 @@ import appeng.core.Api;
 import appeng.items.parts.PartModelsHelper;
 import dev.beecube31.crazyae2.client.ClientSetup;
 import dev.beecube31.crazyae2.common.networking.CrazyNetworkHandler;
+import dev.beecube31.crazyae2.common.items.cells.inv.CrazyCellHandler;
 import dev.beecube31.crazyae2.common.parts.PartImprovedExportBus;
 import dev.beecube31.crazyae2.common.parts.PartImprovedImportBus;
 import dev.beecube31.crazyae2.common.parts.PartPatternsInterface;
@@ -77,6 +78,7 @@ public class CrazyAE {
     private void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
             CrazyNetworkHandler.register();
+            Api.instance().registries().cell().addCellHandler(CrazyCellHandler.INSTANCE);
             this.registerUpgradeSupport();
             this.registerPartModels();
             LOGGER.info("CrazyAE 1.16.5 port loaded with {} registered items", ITEMS.getEntries().size());

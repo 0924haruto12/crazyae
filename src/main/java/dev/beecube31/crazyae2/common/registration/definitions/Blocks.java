@@ -6,6 +6,7 @@ import dev.beecube31.crazyae2.common.blocks.crafting.BlockCrazyCraftingAccelerat
 import dev.beecube31.crazyae2.common.blocks.crafting.BlockCrazyCraftingStorage;
 import dev.beecube31.crazyae2.common.blocks.crafting.BlockCraftingUnitsCombiner;
 import dev.beecube31.crazyae2.common.blocks.crafting.BlockImprovedMAC;
+import dev.beecube31.crazyae2.common.blocks.crafting.BlockQuantumCPU;
 import dev.beecube31.crazyae2.common.blocks.energycells.BlockDenseEnergyCell;
 import dev.beecube31.crazyae2.common.blocks.grindstone.BlockImprovedCrank;
 import dev.beecube31.crazyae2.common.blocks.misc.BlockImprovedCondenser;
@@ -146,6 +147,9 @@ public final class Blocks {
 
     public static final RegistryObject<Block> CRAFTING_UNITS_COMBINER =
             block("crafting_units_combiner", BlockCraftingUnitsCombiner::new);
+
+    public static final RegistryObject<Block> QUANTUM_CPU =
+            block("quantum_cpu", BlockQuantumCPU::new);
 
     private Blocks() {
     }
