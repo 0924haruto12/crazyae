@@ -88,5 +88,10 @@ public class CrazyAE {
 
         Upgrades.FUZZY.registerItem(Blocks.TRASHCAN_ITEMS.get(), 1);
         Upgrades.FUZZY.registerItem(Blocks.TRASHCAN_FLUIDS.get(), 1);
+
+        Upgrades.SPEED.registerItem(Blocks.IMPROVED_IO_PORT.get(), 4);
+        Upgrades.REDSTONE.registerItem(Blocks.IMPROVED_IO_PORT.get(), 1);
+
+        Upgrades.SPEED.registerItem(Blocks.IMPROVED_CRYSTAL_CHARGER.get(), 4);
     }
 }

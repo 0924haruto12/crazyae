@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "top": "appliedenergistics2:block/charger",
+    "side": "appliedenergistics2:block/charger_side",
+    "bottom": "crazyae:block/charger2_bottom"
+  }
+}

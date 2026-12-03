@@ -4,11 +4,15 @@ import dev.beecube31.crazyae2.CrazyAE;
 import dev.beecube31.crazyae2.common.blocks.BlockFluixilized;
 import dev.beecube31.crazyae2.common.blocks.energycells.BlockDenseEnergyCell;
 import dev.beecube31.crazyae2.common.blocks.grindstone.BlockImprovedCrank;
+import dev.beecube31.crazyae2.common.blocks.misc.BlockImprovedCondenser;
+import dev.beecube31.crazyae2.common.blocks.networking.BlockImprovedCrystalCharger;
+import dev.beecube31.crazyae2.common.blocks.networking.BlockImprovedIOPort;
 import dev.beecube31.crazyae2.common.blocks.solars.BlockPanelAdvanced;
 import dev.beecube31.crazyae2.common.blocks.solars.BlockPanelBasic;
 import dev.beecube31.crazyae2.common.blocks.solars.BlockPanelImproved;
 import dev.beecube31.crazyae2.common.blocks.solars.BlockPanelPerfect;
 import dev.beecube31.crazyae2.common.blocks.solars.BlockPanelQuantum;
+import dev.beecube31.crazyae2.common.blocks.storage.BlockImprovedDrive;
 import dev.beecube31.crazyae2.common.blocks.trashcans.BlockTrashcan;
 import dev.beecube31.crazyae2.common.enums.TrashcanType;
 import dev.beecube31.crazyae2.core.config.CrazyAEConfig;
@@ -52,6 +56,15 @@ public final class Blocks {
 
     public static final RegistryObject<Block> IMPROVED_CRANK =
             block("improved_crank", BlockImprovedCrank::new);
+
+    public static final RegistryObject<Block> IMPROVED_DRIVE =
+            block("improved_drive", BlockImprovedDrive::new);
+    public static final RegistryObject<Block> IMPROVED_CRYSTAL_CHARGER =
+            block("improved_crystal_charger", BlockImprovedCrystalCharger::new);
+    public static final RegistryObject<Block> IMPROVED_IO_PORT =
+            block("improved_io_port", BlockImprovedIOPort::new);
+    public static final RegistryObject<Block> IMPROVED_CONDENSER =
+            block("improved_condenser", BlockImprovedCondenser::new);
 
     private Blocks() {
     }

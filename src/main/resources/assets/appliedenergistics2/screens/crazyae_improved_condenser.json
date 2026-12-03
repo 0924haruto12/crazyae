@@ -1,0 +1,69 @@
+{
+  "$schema": "schema.json",
+  "includes": [
+    "common/common.json",
+    "crazyae_player_inventory.json"
+  ],
+  "background": {
+    "texture": "crazyae:textures/guis/improved_condenser.png",
+    "srcRect": [
+      0,
+      0,
+      176,
+      197
+    ]
+  },
+  "slots": {
+    "MACHINE_INPUT": {
+      "left": 8,
+      "top": 13,
+      "grid": "BREAK_AFTER_3COLS"
+    },
+    "STORAGE": {
+      "left": 62,
+      "top": 13,
+      "grid": "BREAK_AFTER_2COLS"
+    },
+    "MACHINE_OUTPUT": {
+      "left": 134,
+      "top": 40,
+      "grid": "BREAK_AFTER_2COLS"
+    },
+    "STORAGE_CELL": {
+      "left": 134,
+      "top": 13
+    }
+  },
+  "images": {
+    "progressBar": {
+      "texture": "crazyae:textures/guis/improved_condenser.png",
+      "srcRect": [
+        178,
+        25,
+        6,
+        18
+      ]
+    }
+  },
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "gui.crazyae.improved_condenser"
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    }
+  },
+  "widgets": {
+    "mode": {
+      "left": 114,
+      "top": 13
+    },
+    "progressBar": {
+      "left": 153,
+      "top": 12
+    }
+  }
+}

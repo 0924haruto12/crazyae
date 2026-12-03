@@ -1,0 +1,56 @@
+{
+  "$schema": "schema.json",
+  "includes": [
+    "common/common.json",
+    "crazyae_player_inventory.json"
+  ],
+  "background": {
+    "texture": "crazyae:textures/guis/big_crystal_charger-v2.png",
+    "srcRect": [
+      0,
+      0,
+      176,
+      197
+    ]
+  },
+  "slots": {
+    "MACHINE_INPUT": {
+      "left": 8,
+      "top": 18,
+      "grid": "BREAK_AFTER_9COLS"
+    },
+    "MACHINE_OUTPUT": {
+      "left": 8,
+      "top": 74,
+      "grid": "BREAK_AFTER_9COLS"
+    }
+  },
+  "images": {
+    "progressBar": {
+      "texture": "appliedenergistics2:textures/guis/condenser.png",
+      "srcRect": [
+        178,
+        25,
+        6,
+        18
+      ]
+    }
+  },
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "gui.crazyae.improved_crystal_charger"
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    }
+  },
+  "widgets": {
+    "progressBar": {
+      "left": 84,
+      "top": 54
+    }
+  }
+}

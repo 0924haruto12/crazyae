@@ -6,11 +6,15 @@ import dev.beecube31.crazyae2.common.tile.energycells.TileImprovedEnergyCell;
 import dev.beecube31.crazyae2.common.tile.energycells.TilePerfectEnergyCell;
 import dev.beecube31.crazyae2.common.tile.energycells.TileQuantumEnergyCell;
 import dev.beecube31.crazyae2.common.tile.grindstone.TileImprovedCrank;
+import dev.beecube31.crazyae2.common.tile.misc.TileImprovedCondenser;
+import dev.beecube31.crazyae2.common.tile.networking.TileBigCrystalCharger;
+import dev.beecube31.crazyae2.common.tile.networking.TileImprovedIOPort;
 import dev.beecube31.crazyae2.common.tile.solars.TileEnergyPanelAdvanced;
 import dev.beecube31.crazyae2.common.tile.solars.TileEnergyPanelBasic;
 import dev.beecube31.crazyae2.common.tile.solars.TileEnergyPanelImproved;
 import dev.beecube31.crazyae2.common.tile.solars.TileEnergyPanelPerfect;
 import dev.beecube31.crazyae2.common.tile.solars.TileEnergyPanelQuantum;
+import dev.beecube31.crazyae2.common.tile.storage.TileImprovedDrive;
 import dev.beecube31.crazyae2.common.tile.trashcans.TileTrashcanEnergy;
 import dev.beecube31.crazyae2.common.tile.trashcans.TileTrashcanFluids;
 import dev.beecube31.crazyae2.common.tile.trashcans.TileTrashcanItems;
@@ -82,6 +86,26 @@ public final class TileEntities {
             CrazyAE.TILE_ENTITIES.register("improved_crank",
                     () -> TileEntityType.Builder.of(TileImprovedCrank::new,
                             Blocks.IMPROVED_CRANK.get()).build(null));
+
+    public static final RegistryObject<TileEntityType<TileImprovedDrive>> IMPROVED_DRIVE =
+            CrazyAE.TILE_ENTITIES.register("improved_drive",
+                    () -> TileEntityType.Builder.of(TileImprovedDrive::new,
+                            Blocks.IMPROVED_DRIVE.get()).build(null));
+
+    public static final RegistryObject<TileEntityType<TileBigCrystalCharger>> IMPROVED_CRYSTAL_CHARGER =
+            CrazyAE.TILE_ENTITIES.register("improved_crystal_charger",
+                    () -> TileEntityType.Builder.of(TileBigCrystalCharger::new,
+                            Blocks.IMPROVED_CRYSTAL_CHARGER.get()).build(null));
+
+    public static final RegistryObject<TileEntityType<TileImprovedIOPort>> IMPROVED_IO_PORT =
+            CrazyAE.TILE_ENTITIES.register("improved_io_port",
+                    () -> TileEntityType.Builder.of(TileImprovedIOPort::new,
+                            Blocks.IMPROVED_IO_PORT.get()).build(null));
+
+    public static final RegistryObject<TileEntityType<TileImprovedCondenser>> IMPROVED_CONDENSER =
+            CrazyAE.TILE_ENTITIES.register("improved_condenser",
+                    () -> TileEntityType.Builder.of(TileImprovedCondenser::new,
+                            Blocks.IMPROVED_CONDENSER.get()).build(null));
 
     private TileEntities() {
     }

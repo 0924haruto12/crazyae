@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "crazyae:block/improved_io_port"
+    },
+    "powered=true": {
+      "model": "crazyae:block/improved_io_port_on"
+    }
+  }
+}
