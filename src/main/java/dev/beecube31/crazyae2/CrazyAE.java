@@ -5,8 +5,17 @@ import dev.beecube31.crazyae2.common.registration.definitions.Containers;
 import dev.beecube31.crazyae2.common.registration.definitions.Items;
 import dev.beecube31.crazyae2.common.registration.definitions.TileEntities;
 import appeng.api.config.Upgrades;
+import appeng.api.parts.IPartModels;
+import appeng.core.Api;
+import appeng.items.parts.PartModelsHelper;
 import dev.beecube31.crazyae2.client.ClientSetup;
 import dev.beecube31.crazyae2.common.networking.CrazyNetworkHandler;
+import dev.beecube31.crazyae2.common.parts.PartImprovedExportBus;
+import dev.beecube31.crazyae2.common.parts.PartImprovedImportBus;
+import dev.beecube31.crazyae2.common.parts.PartPatternsInterface;
+import dev.beecube31.crazyae2.common.parts.PartPerfectInterface;
+import dev.beecube31.crazyae2.common.parts.PartThroughputConversionMonitor;
+import dev.beecube31.crazyae2.common.parts.PartThroughputStorageMonitor;
 import net.minecraft.block.Block;
 import net.minecraft.inventory.container.ContainerType;
 import net.minecraft.item.Item;
@@ -69,8 +78,19 @@ public class CrazyAE {
         event.enqueueWork(() -> {
             CrazyNetworkHandler.register();
             this.registerUpgradeSupport();
+            this.registerPartModels();
             LOGGER.info("CrazyAE 1.16.5 port loaded with {} registered items", ITEMS.getEntries().size());
         });
+    }
+
+    private void registerPartModels() {
+        final IPartModels partModels = Api.instance().registries().partModels();
+        partModels.registerModels(PartModelsHelper.createModels(PartImprovedImportBus.class));
+        partModels.registerModels(PartModelsHelper.createModels(PartImprovedExportBus.class));
+        partModels.registerModels(PartModelsHelper.createModels(PartPerfectInterface.class));
+        partModels.registerModels(PartModelsHelper.createModels(PartPatternsInterface.class));
+        partModels.registerModels(PartModelsHelper.createModels(PartThroughputStorageMonitor.class));
+        partModels.registerModels(PartModelsHelper.createModels(PartThroughputConversionMonitor.class));
     }
 
     private void registerUpgradeSupport() {
@@ -93,5 +113,25 @@ public class CrazyAE {
         Upgrades.REDSTONE.registerItem(Blocks.IMPROVED_IO_PORT.get(), 1);
 
         Upgrades.SPEED.registerItem(Blocks.IMPROVED_CRYSTAL_CHARGER.get(), 4);
+
+        // Milestone 3: improved MAC, interfaces and buses
+        Upgrades.SPEED.registerItem(Blocks.IMPROVED_MAC.get(), 5);
+
+        Upgrades.CAPACITY.registerItem(Items.IMPROVED_IMPORT_BUS.get(), 2);
+        Upgrades.SPEED.registerItem(Items.IMPROVED_IMPORT_BUS.get(), 4);
+        Upgrades.REDSTONE.registerItem(Items.IMPROVED_IMPORT_BUS.get(), 1);
+        Upgrades.FUZZY.registerItem(Items.IMPROVED_IMPORT_BUS.get(), 1);
+        Upgrades.INVERTER.registerItem(Items.IMPROVED_IMPORT_BUS.get(), 1);
+
+        Upgrades.CAPACITY.registerItem(Items.IMPROVED_EXPORT_BUS.get(), 2);
+        Upgrades.SPEED.registerItem(Items.IMPROVED_EXPORT_BUS.get(), 4);
+        Upgrades.REDSTONE.registerItem(Items.IMPROVED_EXPORT_BUS.get(), 1);
+        Upgrades.FUZZY.registerItem(Items.IMPROVED_EXPORT_BUS.get(), 1);
+        Upgrades.CRAFTING.registerItem(Items.IMPROVED_EXPORT_BUS.get(), 1);
+
+        Upgrades.FUZZY.registerItem(Blocks.PERFECT_INTERFACE.get(), 1);
+        Upgrades.CRAFTING.registerItem(Blocks.PERFECT_INTERFACE.get(), 1);
+        Upgrades.FUZZY.registerItem(Items.CABLE_PERFECT_INTERFACE.get(), 1);
+        Upgrades.CRAFTING.registerItem(Items.CABLE_PERFECT_INTERFACE.get(), 1);
     }
 }

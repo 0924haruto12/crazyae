@@ -8,6 +8,13 @@ import dev.beecube31.crazyae2.common.items.materials.CrazyMaterialItem;
 import dev.beecube31.crazyae2.common.items.materials.StorageComponentItem;
 import dev.beecube31.crazyae2.common.items.tools.ToolColorizer;
 import dev.beecube31.crazyae2.common.items.upgrades.CrazyAEUpgradeModule;
+import dev.beecube31.crazyae2.common.parts.PartImprovedExportBus;
+import dev.beecube31.crazyae2.common.parts.PartImprovedImportBus;
+import dev.beecube31.crazyae2.common.parts.PartPatternsInterface;
+import dev.beecube31.crazyae2.common.parts.PartPerfectInterface;
+import dev.beecube31.crazyae2.common.parts.PartThroughputConversionMonitor;
+import dev.beecube31.crazyae2.common.parts.PartThroughputStorageMonitor;
+import appeng.items.parts.PartItem;
 import net.minecraft.item.Item;
 import net.minecraftforge.fml.RegistryObject;
 
@@ -78,6 +85,26 @@ public final class Items {
             item("colorizer", () -> new ToolColorizer(new Item.Properties()
                     .stacksTo(1)
                     .tab(CrazyAE.CREATIVE_TAB)));
+
+    // Cable parts
+    public static final RegistryObject<Item> CABLE_PERFECT_INTERFACE =
+            item("cable_perfect_interface", () -> new PartItem<>(
+                    new Item.Properties().tab(CrazyAE.CREATIVE_TAB), PartPerfectInterface::new));
+    public static final RegistryObject<Item> CABLE_PATTERNS_INTERFACE =
+            item("cable_patterns_interface", () -> new PartItem<>(
+                    new Item.Properties().tab(CrazyAE.CREATIVE_TAB), PartPatternsInterface::new));
+    public static final RegistryObject<Item> IMPROVED_IMPORT_BUS =
+            item("improved_import_bus", () -> new PartItem<>(
+                    new Item.Properties().tab(CrazyAE.CREATIVE_TAB), PartImprovedImportBus::new));
+    public static final RegistryObject<Item> IMPROVED_EXPORT_BUS =
+            item("improved_export_bus", () -> new PartItem<>(
+                    new Item.Properties().tab(CrazyAE.CREATIVE_TAB), PartImprovedExportBus::new));
+    public static final RegistryObject<Item> THROUGHPUT_STORAGE_MONITOR =
+            item("throughput_storage_monitor", () -> new PartItem<>(
+                    new Item.Properties().tab(CrazyAE.CREATIVE_TAB), PartThroughputStorageMonitor::new));
+    public static final RegistryObject<Item> THROUGHPUT_CONVERSION_MONITOR =
+            item("throughput_conversion_monitor", () -> new PartItem<>(
+                    new Item.Properties().tab(CrazyAE.CREATIVE_TAB), PartThroughputConversionMonitor::new));
 
     private Items() {
     }

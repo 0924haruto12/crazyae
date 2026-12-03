@@ -1,0 +1,6 @@
+{
+  "parent": "appliedenergistics2:item/cable_interface",
+  "textures": {
+    "front": "crazyae:block/interfacepatterns"
+  }
+}

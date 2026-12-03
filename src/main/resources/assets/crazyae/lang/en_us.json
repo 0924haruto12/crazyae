@@ -74,5 +74,21 @@
   "gui.crazyae.trashcan_items.desc": "Voids items matching the configured filter from the ME network.",
   "gui.crazyae.trashcan_fluids.desc": "Voids fluids matching the configured filter from the ME network.",
   "gui.crazyae.trashcan_energy.desc": "Voids excess AE energy above 75% of the network's storage.",
-  "gui.crazyae.colorizer": "Colorizer"
+  "gui.crazyae.colorizer": "Colorizer",
+  "block.crazyae.improved_mac": "Improved Molecular Assembler",
+  "block.crazyae.perfect_interface": "§cME Perfect Interface§r",
+  "block.crazyae.patterns_interface": "§8ME Patterns Interface§r",
+  "item.crazyae.cable_perfect_interface": "§cME Perfect Interface§r",
+  "item.crazyae.cable_patterns_interface": "§8ME Patterns Interface§r",
+  "item.crazyae.improved_import_bus": "ME Improved Import Bus",
+  "item.crazyae.improved_export_bus": "ME Improved Export Bus",
+  "item.crazyae.throughput_storage_monitor": "ME Throughput Storage Monitor",
+  "item.crazyae.throughput_conversion_monitor": "ME Throughput Conversion Monitor",
+  "gui.crazyae.improved_mac": "Improved Molecular Assembler",
+  "i18n.crazyae.perfect_interface": "ME Perfect Interface",
+  "i18n.crazyae.pattern_interface": "ME Patterns Interface",
+  "message.crazyae.throughput_unit.tick": "Throughput shown per tick",
+  "message.crazyae.throughput_unit.second": "Throughput shown per second",
+  "message.crazyae.throughput_unit.minute": "Throughput shown per minute",
+  "message.crazyae.throughput_unit.hour": "Throughput shown per hour"
 }

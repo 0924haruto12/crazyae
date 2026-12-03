@@ -4,8 +4,12 @@ import dev.beecube31.crazyae2.CrazyAE;
 import dev.beecube31.crazyae2.common.containers.implementations.ContainerBigCrystalCharger;
 import dev.beecube31.crazyae2.common.containers.implementations.ContainerColorizer;
 import dev.beecube31.crazyae2.common.containers.implementations.ContainerDriveImproved;
+import dev.beecube31.crazyae2.common.containers.implementations.ContainerIOBus;
 import dev.beecube31.crazyae2.common.containers.implementations.ContainerImprovedCondenser;
 import dev.beecube31.crazyae2.common.containers.implementations.ContainerImprovedIOPort;
+import dev.beecube31.crazyae2.common.containers.implementations.ContainerImprovedMAC;
+import dev.beecube31.crazyae2.common.containers.implementations.ContainerPatternsInterface;
+import dev.beecube31.crazyae2.common.containers.implementations.ContainerPerfectInterface;
 import dev.beecube31.crazyae2.common.containers.implementations.ContainerTrashcan;
 import net.minecraft.inventory.container.ContainerType;
 import net.minecraftforge.fml.RegistryObject;
@@ -31,6 +35,18 @@ public final class Containers {
 
     public static final RegistryObject<ContainerType<ContainerImprovedCondenser>> IMPROVED_CONDENSER =
             CrazyAE.CONTAINERS.register("improved_condenser", () -> ContainerImprovedCondenser.TYPE);
+
+    public static final RegistryObject<ContainerType<ContainerImprovedMAC>> IMPROVED_MAC =
+            CrazyAE.CONTAINERS.register("improved_mac", () -> ContainerImprovedMAC.TYPE);
+
+    public static final RegistryObject<ContainerType<ContainerPerfectInterface>> PERFECT_INTERFACE =
+            CrazyAE.CONTAINERS.register("perfect_interface", () -> ContainerPerfectInterface.TYPE);
+
+    public static final RegistryObject<ContainerType<ContainerPatternsInterface>> PATTERNS_INTERFACE =
+            CrazyAE.CONTAINERS.register("patterns_interface", () -> ContainerPatternsInterface.TYPE);
+
+    public static final RegistryObject<ContainerType<ContainerIOBus>> IO_BUS =
+            CrazyAE.CONTAINERS.register("io_bus", () -> ContainerIOBus.TYPE);
 
     private Containers() {
     }

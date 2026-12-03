@@ -31,4 +31,13 @@ public final class CrazyAEConfig {
     public static double advEnergyCellCap = 262144 * 440;
     public static double perEnergyCellCap = 262144 * 3072;
     public static double quantumEnergyCellCap = 262144D * 65536D;
+
+    // Improved molecular assembler
+    public static int improvedMolecularAssemblerMaxQueueSize = 256;
+    public static int improvedMolecularAssemblerCraftsPerTickBase = 8;
+    public static int improvedMolecularAssemblerCraftsPerTick1 = 16;
+    public static int improvedMolecularAssemblerCraftsPerTick2 = 32;
+    public static int improvedMolecularAssemblerCraftsPerTick3 = 64;
+    public static int improvedMolecularAssemblerCraftsPerTick4 = 96;
+    public static int improvedMolecularAssemblerCraftsPerTick5 = 128;
 }

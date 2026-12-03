@@ -2,11 +2,14 @@ package dev.beecube31.crazyae2.common.registration.definitions;
 
 import dev.beecube31.crazyae2.CrazyAE;
 import dev.beecube31.crazyae2.common.blocks.BlockFluixilized;
+import dev.beecube31.crazyae2.common.blocks.crafting.BlockImprovedMAC;
 import dev.beecube31.crazyae2.common.blocks.energycells.BlockDenseEnergyCell;
 import dev.beecube31.crazyae2.common.blocks.grindstone.BlockImprovedCrank;
 import dev.beecube31.crazyae2.common.blocks.misc.BlockImprovedCondenser;
 import dev.beecube31.crazyae2.common.blocks.networking.BlockImprovedCrystalCharger;
 import dev.beecube31.crazyae2.common.blocks.networking.BlockImprovedIOPort;
+import dev.beecube31.crazyae2.common.blocks.networking.BlockPatternsInterface;
+import dev.beecube31.crazyae2.common.blocks.networking.BlockPerfectInterface;
 import dev.beecube31.crazyae2.common.blocks.solars.BlockPanelAdvanced;
 import dev.beecube31.crazyae2.common.blocks.solars.BlockPanelBasic;
 import dev.beecube31.crazyae2.common.blocks.solars.BlockPanelImproved;
@@ -65,6 +68,12 @@ public final class Blocks {
             block("improved_io_port", BlockImprovedIOPort::new);
     public static final RegistryObject<Block> IMPROVED_CONDENSER =
             block("improved_condenser", BlockImprovedCondenser::new);
+    public static final RegistryObject<Block> IMPROVED_MAC =
+            block("improved_mac", BlockImprovedMAC::new);
+    public static final RegistryObject<Block> PERFECT_INTERFACE =
+            block("perfect_interface", BlockPerfectInterface::new);
+    public static final RegistryObject<Block> PATTERNS_INTERFACE =
+            block("patterns_interface", BlockPatternsInterface::new);
 
     private Blocks() {
     }

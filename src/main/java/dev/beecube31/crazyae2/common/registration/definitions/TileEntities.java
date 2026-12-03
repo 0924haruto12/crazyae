@@ -5,10 +5,13 @@ import dev.beecube31.crazyae2.common.tile.energycells.TileAdvancedEnergyCell;
 import dev.beecube31.crazyae2.common.tile.energycells.TileImprovedEnergyCell;
 import dev.beecube31.crazyae2.common.tile.energycells.TilePerfectEnergyCell;
 import dev.beecube31.crazyae2.common.tile.energycells.TileQuantumEnergyCell;
+import dev.beecube31.crazyae2.common.tile.crafting.TileImprovedMAC;
 import dev.beecube31.crazyae2.common.tile.grindstone.TileImprovedCrank;
 import dev.beecube31.crazyae2.common.tile.misc.TileImprovedCondenser;
 import dev.beecube31.crazyae2.common.tile.networking.TileBigCrystalCharger;
 import dev.beecube31.crazyae2.common.tile.networking.TileImprovedIOPort;
+import dev.beecube31.crazyae2.common.tile.networking.TilePatternsInterface;
+import dev.beecube31.crazyae2.common.tile.networking.TilePerfectInterface;
 import dev.beecube31.crazyae2.common.tile.solars.TileEnergyPanelAdvanced;
 import dev.beecube31.crazyae2.common.tile.solars.TileEnergyPanelBasic;
 import dev.beecube31.crazyae2.common.tile.solars.TileEnergyPanelImproved;
@@ -106,6 +109,21 @@ public final class TileEntities {
             CrazyAE.TILE_ENTITIES.register("improved_condenser",
                     () -> TileEntityType.Builder.of(TileImprovedCondenser::new,
                             Blocks.IMPROVED_CONDENSER.get()).build(null));
+
+    public static final RegistryObject<TileEntityType<TileImprovedMAC>> IMPROVED_MAC =
+            CrazyAE.TILE_ENTITIES.register("improved_mac",
+                    () -> TileEntityType.Builder.of(TileImprovedMAC::new,
+                            Blocks.IMPROVED_MAC.get()).build(null));
+
+    public static final RegistryObject<TileEntityType<TilePerfectInterface>> PERFECT_INTERFACE =
+            CrazyAE.TILE_ENTITIES.register("perfect_interface",
+                    () -> TileEntityType.Builder.of(TilePerfectInterface::new,
+                            Blocks.PERFECT_INTERFACE.get()).build(null));
+
+    public static final RegistryObject<TileEntityType<TilePatternsInterface>> PATTERNS_INTERFACE =
+            CrazyAE.TILE_ENTITIES.register("patterns_interface",
+                    () -> TileEntityType.Builder.of(TilePatternsInterface::new,
+                            Blocks.PATTERNS_INTERFACE.get()).build(null));
 
     private TileEntities() {
     }

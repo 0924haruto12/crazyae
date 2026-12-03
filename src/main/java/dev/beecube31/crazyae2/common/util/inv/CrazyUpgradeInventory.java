@@ -23,6 +23,7 @@ import java.util.Map;
 public class CrazyUpgradeInventory extends AppEngInternalInventory implements IAEAppEngInventory {
     private final IAEAppEngInventory parent;
     private final Map<CrazyUpgradeType, Integer> customCounts = new EnumMap<>(CrazyUpgradeType.class);
+    private final Map<Upgrades, Integer> maxOverrides = new EnumMap<>(Upgrades.class);
     private final int[] counts = new int[Upgrades.values().length];
     private boolean cacheValid;
 
@@ -36,11 +37,28 @@ public class CrazyUpgradeInventory extends AppEngInternalInventory implements IA
         }
     }
 
+    /**
+     * Overrides the default maximum amount of an AE2 upgrade this inventory
+     * accepts. CrazyAE machines call this to expose cards the shared defaults do
+     * not enable (for example {@link Upgrades#CRAFTING} on the perfect
+     * interface) or to raise the capacity limit.
+     */
+    public CrazyUpgradeInventory withMaxInstalled(Upgrades upgrade, int max) {
+        this.maxOverrides.put(upgrade, max);
+        this.cacheValid = false;
+        return this;
+    }
+
     public int getMaxInstalled(CrazyUpgradeType type) {
         return type.getMaxInstalled();
     }
 
     public int getMaxInstalled(Upgrades upgrade) {
+        Integer override = this.maxOverrides.get(upgrade);
+        if (override != null) {
+            return override;
+        }
+
         switch (upgrade) {
             case SPEED:
                 return 4;
