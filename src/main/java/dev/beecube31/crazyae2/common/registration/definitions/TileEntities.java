@@ -1,6 +1,10 @@
 package dev.beecube31.crazyae2.common.registration.definitions;
 
 import dev.beecube31.crazyae2.CrazyAE;
+import dev.beecube31.crazyae2.common.tile.energycells.TileAdvancedEnergyCell;
+import dev.beecube31.crazyae2.common.tile.energycells.TileImprovedEnergyCell;
+import dev.beecube31.crazyae2.common.tile.energycells.TilePerfectEnergyCell;
+import dev.beecube31.crazyae2.common.tile.energycells.TileQuantumEnergyCell;
 import dev.beecube31.crazyae2.common.tile.solars.TileEnergyPanelAdvanced;
 import dev.beecube31.crazyae2.common.tile.solars.TileEnergyPanelBasic;
 import dev.beecube31.crazyae2.common.tile.solars.TileEnergyPanelImproved;
@@ -28,6 +32,26 @@ public final class TileEntities {
             CrazyAE.TILE_ENTITIES.register("perfect_solar_panel",
                     () -> TileEntityType.Builder.of(TileEnergyPanelPerfect::new,
                             Blocks.PERFECT_SOLAR_PANEL.get()).build(null));
+
+    public static final RegistryObject<TileEntityType<TileImprovedEnergyCell>> IMPROVED_ENERGY_CELL =
+            CrazyAE.TILE_ENTITIES.register("improved_energy_cell",
+                    () -> TileEntityType.Builder.of(TileImprovedEnergyCell::new,
+                            Blocks.IMPROVED_ENERGY_CELL.get()).build(null));
+
+    public static final RegistryObject<TileEntityType<TileAdvancedEnergyCell>> ADVANCED_ENERGY_CELL =
+            CrazyAE.TILE_ENTITIES.register("advanced_energy_cell",
+                    () -> TileEntityType.Builder.of(TileAdvancedEnergyCell::new,
+                            Blocks.ADVANCED_ENERGY_CELL.get()).build(null));
+
+    public static final RegistryObject<TileEntityType<TilePerfectEnergyCell>> PERFECT_ENERGY_CELL =
+            CrazyAE.TILE_ENTITIES.register("perfect_energy_cell",
+                    () -> TileEntityType.Builder.of(TilePerfectEnergyCell::new,
+                            Blocks.PERFECT_ENERGY_CELL.get()).build(null));
+
+    public static final RegistryObject<TileEntityType<TileQuantumEnergyCell>> QUANTUM_ENERGY_CELL =
+            CrazyAE.TILE_ENTITIES.register("quantum_energy_cell",
+                    () -> TileEntityType.Builder.of(TileQuantumEnergyCell::new,
+                            Blocks.QUANTUM_ENERGY_CELL.get()).build(null));
 
     private TileEntities() {
     }
