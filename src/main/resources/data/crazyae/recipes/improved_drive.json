@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aba",
+    "c c",
+    "aba"
+  ],
+  "key": {
+    "a": {
+      "item": "crazyae:fluixilized_block"
+    },
+    "b": {
+      "item": "crazyae:quantum_processor"
+    },
+    "c": {
+      "item": "appliedenergistics2:drive"
+    }
+  },
+  "result": {
+    "item": "crazyae:improved_drive"
+  }
+}

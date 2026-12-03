@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aqa",
+    "blb",
+    "sbs"
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:glass_pane"
+    },
+    "q": {
+      "item": "crazyae:quantum_processor"
+    },
+    "b": {
+      "item": "crazyae:fluixilized_block"
+    },
+    "l": {
+      "item": "crazyae:improved_solar_panel"
+    },
+    "s": {
+      "item": "appliedenergistics2:smooth_sky_stone_block"
+    }
+  },
+  "result": {
+    "item": "crazyae:advanced_solar_panel"
+  }
+}

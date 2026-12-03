@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "dbd",
+    "bab",
+    "dbd"
+  ],
+  "key": {
+    "a": {
+      "item": "appliedenergistics2:fluix_block"
+    },
+    "b": {
+      "item": "appliedenergistics2:certus_quartz_dust"
+    },
+    "d": {
+      "item": "appliedenergistics2:fluix_pearl"
+    }
+  },
+  "result": {
+    "item": "crazyae:fluixilized_block"
+  }
+}

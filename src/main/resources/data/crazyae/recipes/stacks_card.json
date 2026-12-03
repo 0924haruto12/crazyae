@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "gcg",
+    "asa",
+    "gag"
+  ],
+  "key": {
+    "g": {
+      "item": "crazyae:fluixilized_block"
+    },
+    "c": {
+      "item": "crazyae:quantum_processor"
+    },
+    "s": {
+      "item": "appliedenergistics2:singularity"
+    },
+    "a": {
+      "item": "crazyae:improved_speed_card"
+    }
+  },
+  "result": {
+    "item": "crazyae:stacks_card"
+  }
+}

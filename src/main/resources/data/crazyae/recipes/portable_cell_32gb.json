@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "appliedenergistics2:chest"
+    },
+    {
+      "item": "appliedenergistics2:dense_energy_cell"
+    },
+    {
+      "item": "crazyae:cell_part_32gb"
+    },
+    {
+      "item": "appliedenergistics2:empty_storage_cell"
+    }
+  ],
+  "result": {
+    "item": "crazyae:portable_cell_32gb"
+  }
+}

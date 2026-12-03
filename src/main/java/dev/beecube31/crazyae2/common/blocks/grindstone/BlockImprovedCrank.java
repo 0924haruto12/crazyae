@@ -21,6 +21,7 @@ import net.minecraft.util.math.shapes.VoxelShape;
 import net.minecraft.util.math.shapes.VoxelShapes;
 import net.minecraft.world.IBlockReader;
 import net.minecraft.world.World;
+import net.minecraftforge.common.ToolType;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -29,7 +30,8 @@ public class BlockImprovedCrank extends AEBaseTileBlock<TileImprovedCrank> {
     private static final VoxelShape SHAPE = VoxelShapes.box(0.15, 0.15, 0.15, 0.85, 0.85, 0.85);
 
     public BlockImprovedCrank() {
-        super(AbstractBlock.Properties.of(Material.WOOD).noOcclusion());
+        super(AbstractBlock.Properties.of(Material.WOOD).strength(1.0F, 3.0F)
+                .harvestTool(ToolType.AXE).harvestLevel(0).noOcclusion());
         this.setTileEntity(TileImprovedCrank.class, TileImprovedCrank::new);
     }
 

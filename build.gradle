@@ -111,6 +111,17 @@ jar {
 
 jar.finalizedBy('reobfJar')
 
+// ForgeGradle 5 materialises the remapped Minecraft artifacts in build/fg_cache
+// while configuring the project. A plain `clean` therefore deletes that cache
+// before compileJava runs when both tasks are requested in one invocation
+// (e.g. `gradlew clean build`), and the compile fails with "package
+// net.minecraft... does not exist". Keep the FG cache while cleaning; every
+// other file in build/ is still removed and Gradle still performs a full
+// recompile.
+tasks.named('clean', Delete) {
+    setDelete(project.fileTree(buildDir) { exclude 'fg_cache/**' })
+}
+
 publishing {
     publications {
         mavenJava(MavenPublication) {

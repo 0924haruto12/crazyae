@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aca"
+  ],
+  "key": {
+    "a": {
+      "item": "appliedenergistics2:fluix_dust"
+    },
+    "b": {
+      "item": "crazyae:quantum_processor"
+    },
+    "c": {
+      "item": "crazyae:cell_part_fluid_32gb"
+    },
+    "d": {
+      "item": "appliedenergistics2:quartz_glass"
+    }
+  },
+  "result": {
+    "item": "crazyae:cell_part_fluid_128gb"
+  }
+}

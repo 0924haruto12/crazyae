@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "crazyae:trashcan_items"
+    },
+    {
+      "item": "crazyae:improved_energy_cell"
+    }
+  ],
+  "result": {
+    "item": "crazyae:trashcan_energy"
+  }
+}

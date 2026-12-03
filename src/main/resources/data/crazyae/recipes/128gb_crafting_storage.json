@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "appliedenergistics2:crafting_unit"
+    },
+    {
+      "item": "crazyae:cell_part_128gb"
+    }
+  ],
+  "result": {
+    "item": "crazyae:128gb_crafting_storage"
+  }
+}

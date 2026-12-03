@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "apa",
+    "qlq",
+    "sbs"
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:glass_pane"
+    },
+    "p": {
+      "item": "appliedenergistics2:fluix_pearl"
+    },
+    "q": {
+      "item": "crazyae:quantum_processor"
+    },
+    "l": {
+      "item": "crazyae:basic_solar_panel"
+    },
+    "s": {
+      "item": "appliedenergistics2:sky_stone_block"
+    },
+    "b": {
+      "item": "appliedenergistics2:white_lumen_paint_ball"
+    }
+  },
+  "result": {
+    "item": "crazyae:improved_solar_panel"
+  }
+}

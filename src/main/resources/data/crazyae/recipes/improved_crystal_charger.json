@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "dbd",
+    "bab",
+    "dbd"
+  ],
+  "key": {
+    "d": {
+      "item": "crazyae:improved_speed_card"
+    },
+    "b": {
+      "item": "crazyae:4x_crafting_accelerator"
+    },
+    "a": {
+      "item": "appliedenergistics2:charger"
+    }
+  },
+  "result": {
+    "item": "crazyae:improved_crystal_charger"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "a a",
+    "csc",
+    "sbs"
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:glass_pane"
+    },
+    "c": {
+      "item": "appliedenergistics2:engineering_processor"
+    },
+    "s": {
+      "item": "appliedenergistics2:sky_stone_block"
+    },
+    "b": {
+      "item": "appliedenergistics2:fluix_dust"
+    }
+  },
+  "result": {
+    "item": "crazyae:basic_solar_panel"
+  }
+}

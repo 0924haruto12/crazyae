@@ -1,0 +1,18 @@
+{
+  "type": "appliedenergistics2:inscriber",
+  "mode": "press",
+  "result": {
+    "item": "crazyae:quantum_processor"
+  },
+  "ingredients": {
+    "top": {
+      "item": "appliedenergistics2:logic_processor"
+    },
+    "middle": {
+      "item": "appliedenergistics2:matter_ball"
+    },
+    "bottom": {
+      "item": "appliedenergistics2:engineering_processor"
+    }
+  }
+}

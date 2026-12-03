@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "cbc",
+    "bab",
+    "cbc"
+  ],
+  "key": {
+    "c": {
+      "item": "crazyae:improved_speed_card"
+    },
+    "b": {
+      "item": "appliedenergistics2:64k_crafting_storage"
+    },
+    "a": {
+      "item": "appliedenergistics2:molecular_assembler"
+    }
+  },
+  "result": {
+    "item": "crazyae:improved_mac"
+  }
+}

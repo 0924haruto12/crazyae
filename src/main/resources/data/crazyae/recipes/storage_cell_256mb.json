@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "appliedenergistics2:empty_storage_cell"
+    },
+    {
+      "item": "crazyae:cell_part_256mb"
+    }
+  ],
+  "result": {
+    "item": "crazyae:storage_cell_256mb"
+  }
+}
