@@ -35,7 +35,7 @@ file="META-INF/accesstransformer.cfg"
     side="BOTH"
 [[dependencies.crazyae]]
     modId="simple_updates_checker"
-    type="required"
+    type="optional"
     versionRange="[1.0,)"
     ordering="AFTER"
     side="CLIENT"
